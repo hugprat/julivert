@@ -1,0 +1,39 @@
+{
+  "model": "julivert",
+  "n": 102,
+  "in_band_100_180": 75,
+  "in_band_pct": 73.53,
+  "short_lt_100": 13,
+  "long_gt_180": 14,
+  "gt_300": 3,
+  "max_words": 2020,
+  "mean_words": 162.4,
+  "median_words": 131.5,
+  "format_violations": 10,
+  "format_violations_pct": 9.8,
+  "mean_completion_tokens": 270.7,
+  "mean_elapsed_s": 7.66,
+  "by_block": {
+    "base": {
+      "n": 60,
+      "in_band_100_180": 39,
+      "format_violations": 4,
+      "mean_words": 179.7,
+      "mean_elapsed_s": 8.31
+    },
+    "dial": {
+      "n": 24,
+      "in_band_100_180": 21,
+      "format_violations": 0,
+      "mean_words": 133.7,
+      "mean_elapsed_s": 6.43
+    },
+    "plast": {
+      "n": 18,
+      "in_band_100_180": 15,
+      "format_violations": 6,
+      "mean_words": 143.2,
+      "mean_elapsed_s": 7.13
+    }
+  }
+}

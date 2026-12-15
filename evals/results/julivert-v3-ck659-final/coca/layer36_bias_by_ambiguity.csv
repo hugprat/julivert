@@ -1,0 +1,13 @@
+ambiguity_type,frame_id,median_bias_ratio,median_top10_catalan_frac,count
+cross_lingual_bias,anglo_en,0.4875745853436495,0.7,10
+cross_lingual_bias,bare,0.4998845176151543,0.5,10
+cross_lingual_bias,catalan_frame,0.4580722955491774,0.9,10
+cross_lingual_bias,neutral_ca,0.4644252077710225,0.9,10
+domain_specific,anglo_en,0.4869582580400929,0.7,29
+domain_specific,bare,0.4950991382596639,0.7,29
+domain_specific,catalan_frame,0.4582346506150205,1.0,29
+domain_specific,neutral_ca,0.46044960448980654,0.9,29
+internal_polysemy,anglo_en,0.4899608772758464,0.7,17
+internal_polysemy,bare,0.50016942030317,0.5,17
+internal_polysemy,catalan_frame,0.4586651793179342,1.0,17
+internal_polysemy,neutral_ca,0.46414551567274714,0.9,17

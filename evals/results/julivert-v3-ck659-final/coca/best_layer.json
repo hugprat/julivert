@@ -1,0 +1,10 @@
+{
+  "best_layer": 36,
+  "criterion": "deepest_layer_within_0.15_of_max_purity",
+  "tolerance": 0.15,
+  "per_layer_purity": {
+    "10": 0.6666666666666667,
+    "24": 0.7644444444444445,
+    "36": 0.7733333333333333
+  }
+}

@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Julivert · Models oberts en català"
+  description="Julivert és una família de models de llenguatge oberts especialitzats en català (estàndard IEC/AVL i variants dialectals), entrenats amb descontaminació estricta, corpus curats i avaluació transparent."
+>
+  <section class="hero">
+    <span class="eyebrow">Julivert v1 · Text · Apache 2.0</span>
+    <h1>Julivert: models oberts de llenguatge en català</h1>
+    <p class="lead">
+      <strong>Julivert</strong> és una família de models de llenguatge oberts especialitzats en
+      <strong>català</strong> (estàndard IEC/AVL per defecte i valencià, balear, alguerès i lectura de
+      català antic sota petició), construïts amb descontaminació estricta, dades curades, receptes
+      reproduïbles i publicació de resultats crus.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/benchmarks/">Veure benchmarks i mètriques</a>
+      <a class="btn" href="/datasets/">Explorar datasets (sft_v3)</a>
+      <a class="btn" href="/fonts/">Fonts i crèdits</a>
+    </div>
+  </section>
+
+  <div class="callout">
+    <p>
+      <strong>Publicació v1 (text):</strong> versió <strong>v1</strong> tancada sobre el model
+      definitiu <code>julivert-35b-a3b</code> (<code>v3-ck659</code>, <strong>CLAM 64,71</strong>), amb tota
+      la bateria externa auditada (CLAM, CatalanBench, <code>eval250</code>, <code>banc-oralitat</code> i
+      <code>coca-is-not-cocaine</code>) i codi obert a <a href="https://github.com/hugprat/julivert" target="_blank" rel="noopener noreferrer">GitHub</a>.
+    </p>
+  </div>
+
+  <section>
+    <h2>La família de models Julivert</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="tag tag-active">Actiu · Model principal v1</span>
+        <h3><code>julivert-35b-a3b</code></h3>
+        <p>
+          Mixture-of-Experts basat en <code>Qwen/Qwen4-35B-A3B</code> (~3,8B actius / 35B MoE + 20,5B PLE,
+          Apache 2.0). Entrenat amb <code>sft_v3</code> (35.676 exemples quirúrgics descontaminats):
+          <strong>CLAM 64,71</strong> (+4,13 pts vs. base), <strong>CatCoLA MCC 0,5253</strong> i
+          <strong>eval250 90,0% exacte</strong>.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Fase 2 · En preparació</span>
+        <h3><code>julivert-veu</code></h3>
+        <p>
+          Rama d’àudio multi-maquinari (STT, TTS i G2P per a català contemporani i català antic),
+          reservada per a la Fase 2 del projecte un cop tancada la v1 de text.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Fase 2 · Planificat</span>
+        <h3><code>julivert-27b</code></h3>
+        <p>
+          Futur model dens de 27B paràmetres previst sobre <code>Qwen4-27B</code> quan estigui disponible
+          la seva arquitectura base oberta.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Fase 2 · Planificat</span>
+        <h3><code>julivert-gran</code> i <code>mini</code></h3>
+        <p>
+          Escales superiors per a raonament complex i variants compactes optimitzades per a execució local
+          en portàtils i dispositius amb recursos limitats.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Com ho construïm (resum del procés)</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Fase 0</span>
+        <h3>Línia base i avaluació</h3>
+        <p>
+          Mesura prèvia del model base sense tocar pesos amb CLAM (Softcatalà), CatalanBench,
+          <code>eval250</code>, <code>banc-oralitat</code> i bateria pròpia de 155 casos.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Fase 1</span>
+        <h3>Curació i descontaminació</h3>
+        <p>
+          Índex de 13-grames i coincidència exacta sobre 23 splits d’avaluació (3,52M 13-grames).
+          37.631 registres extractius curats (CC BY-SA 4.0) i neteja de 1.512 exemples contaminats.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Fase 2</span>
+        <h3>Entrenament quirúrgic (<code>sft_v3</code>)</h3>
+        <p>
+          LoRA (r=32, alpha=64, <code>lr=5e-6</code>) sobre 35.676 exemples rics (p50 = 122 tokens,
+          53,84% replay general, pèrdua només en tokens d’assistent) amb validació per checkpoint.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Fases 3–4</span>
+        <h3>Inferència FP8 i publicació</h3>
+        <p>
+          Merge a BF16 + adaptador LoRA + recepta reproduïble FP8 on-the-fly amb MTP i Engram
+          <code>disk_offload</code> a vLLM, amb publicació oberta de pesos, scripts i JSONs crus.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

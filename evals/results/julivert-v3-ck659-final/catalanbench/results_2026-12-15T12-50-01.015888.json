@@ -1,0 +1,344 @@
+{
+  "results": {
+    "copa_ca": {
+      "name": "copa_ca",
+      "alias": "copa_ca",
+      "sample_len": 500,
+      "acc,none": 0.774,
+      "acc_stderr,none": 0.018722956449139926
+    },
+    "xstorycloze_ca": {
+      "name": "xstorycloze_ca",
+      "alias": "xstorycloze_ca",
+      "sample_len": 1511,
+      "acc,none": 0.7107875579086698,
+      "acc_stderr,none": 0.01166782538830548
+    },
+    "arc_ca_easy": {
+      "name": "arc_ca_easy",
+      "alias": "arc_ca_easy",
+      "sample_len": 2376,
+      "acc,none": 0.7495791245791246,
+      "acc_stderr,none": 0.008890213675113962,
+      "acc_norm,none": 0.7251683501683501,
+      "acc_norm_stderr,none": 0.00916053811525494
+    },
+    "catcola": {
+      "name": "catcola",
+      "alias": "catcola",
+      "sample_len": 1018,
+      "acc,none": 0.6768172888015717,
+      "acc_stderr,none": 0.014665582099241816,
+      "mcc,none": 0.08078856251256988,
+      "mcc_stderr,none": 0.03316977628156218
+    }
+  },
+  "group_subtasks": {},
+  "configs": {
+    "arc_ca_easy": {
+      "task": "arc_ca_easy",
+      "dataset_path": "projecte-aina/arc_ca",
+      "dataset_name": "ARC-Easy",
+      "validation_split": "validation",
+      "test_split": "test",
+      "doc_to_text": "Pregunta: {{question}}\nResposta:",
+      "doc_to_target": "{{choices.label.index(answerKey)}}",
+      "unsafe_code": false,
+      "doc_to_choice": "{{choices.text}}",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "Pregunta: {{question}}\nResposta:",
+        "doc_to_choice": "{{choices.text}}",
+        "doc_to_target": "{{choices.label.index(answerKey)}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": true,
+      "doc_to_decontamination_query": "Pregunta: {{question}}\nResposta:",
+      "metadata": {
+        "version": 1.0,
+        "model": "julivert",
+        "tokenizer": "models-cache/qwen4-tokenizer",
+        "base_url": "http://127.0.0.1:8888/v1/completions",
+        "num_concurrent": 4,
+        "max_retries": 3,
+        "config_source": "evals/ai-eval-catalan/llm/.venv/lib/python3.11/site-packages/lm_eval/tasks/catalan_bench/arc_ca_easy.yaml"
+      }
+    },
+    "catcola": {
+      "task": "catcola",
+      "dataset_path": "nbel/CatCoLA",
+      "training_split": "train",
+      "validation_split": "validation",
+      "doc_to_text": "{{Sentence}}\nPregunta: Té sentit aquesta frase?\nResposta:",
+      "doc_to_target": "Label",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "no",
+        "sí"
+      ],
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "{{Sentence}}\nPregunta: Té sentit aquesta frase?\nResposta:",
+        "doc_to_choice": [
+          "no",
+          "sí"
+        ],
+        "doc_to_target": "Label",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "mcc"
+        },
+        {
+          "metric": "acc"
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "model": "julivert",
+        "tokenizer": "models-cache/qwen4-tokenizer",
+        "base_url": "http://127.0.0.1:8888/v1/completions",
+        "num_concurrent": 4,
+        "max_retries": 3,
+        "config_source": "evals/ai-eval-catalan/llm/.venv/lib/python3.11/site-packages/lm_eval/tasks/catalan_bench/catcola.yaml"
+      }
+    },
+    "copa_ca": {
+      "task": "copa_ca",
+      "dataset_path": "projecte-aina/COPA-ca",
+      "training_split": "train",
+      "validation_split": "validation",
+      "test_split": "test",
+      "process_docs": "def process_docs_copa_ca(dataset):\n    def _process_doc(doc):\n        doc[\"choice1\"] = lowercase_first_letter(doc[\"choice1\"])\n        doc[\"choice2\"] = lowercase_first_letter(doc[\"choice2\"])\n        return doc\n\n    return dataset.map(_process_doc)\n",
+      "doc_to_text": "{{premise[:-1].strip() + \" \" + {\"cause\": \"perquè\", \"effect\": \"i per tant\"}[question]}}",
+      "doc_to_target": "{{choice1 if label == 0 else choice2}}",
+      "unsafe_code": false,
+      "doc_to_choice": "{{[choice1, choice2]}}",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": "<function process_docs_copa_ca at 0x715816b47420>",
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "{{premise[:-1].strip() + \" \" + {\"cause\": \"perquè\", \"effect\": \"i per tant\"}[question]}}",
+        "doc_to_choice": "{{[choice1, choice2]}}",
+        "doc_to_target": "{{choice1 if label == 0 else choice2}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "model": "julivert",
+        "tokenizer": "models-cache/qwen4-tokenizer",
+        "base_url": "http://127.0.0.1:8888/v1/completions",
+        "num_concurrent": 4,
+        "max_retries": 3,
+        "config_source": "evals/ai-eval-catalan/llm/.venv/lib/python3.11/site-packages/lm_eval/tasks/catalan_bench/copa_ca.yaml"
+      }
+    },
+    "xstorycloze_ca": {
+      "task": "xstorycloze_ca",
+      "dataset_path": "projecte-aina/xstorycloze_ca",
+      "dataset_name": "ca",
+      "training_split": "train",
+      "validation_split": "eval",
+      "doc_to_text": "{{[input_sentence_1, input_sentence_2, input_sentence_3, input_sentence_4]|join(' ')}}",
+      "doc_to_target": "{{answer_right_ending-1}}",
+      "unsafe_code": false,
+      "doc_to_choice": "{{[sentence_quiz1, sentence_quiz2]}}",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "{{[input_sentence_1, input_sentence_2, input_sentence_3, input_sentence_4]|join(' ')}}",
+        "doc_to_choice": "{{[sentence_quiz1, sentence_quiz2]}}",
+        "doc_to_target": "{{answer_right_ending-1}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": true,
+      "doc_to_decontamination_query": "{{[input_sentence_1, input_sentence_2, input_sentence_3, input_sentence_4]|join(' ')}}",
+      "metadata": {
+        "version": 1.0,
+        "model": "julivert",
+        "tokenizer": "models-cache/qwen4-tokenizer",
+        "base_url": "http://127.0.0.1:8888/v1/completions",
+        "num_concurrent": 4,
+        "max_retries": 3,
+        "config_source": "evals/ai-eval-catalan/llm/.venv/lib/python3.11/site-packages/lm_eval/tasks/catalan_bench/xstorycloze_ca.yaml"
+      }
+    }
+  },
+  "versions": {
+    "arc_ca_easy": 1.0,
+    "catcola": 1.0,
+    "copa_ca": 1.0,
+    "xstorycloze_ca": 1.0
+  },
+  "n-shot": {
+    "arc_ca_easy": 0,
+    "catcola": 0,
+    "copa_ca": 0,
+    "xstorycloze_ca": 0
+  },
+  "higher_is_better": {
+    "arc_ca_easy": {
+      "acc": true,
+      "acc_norm": true
+    },
+    "catcola": {
+      "mcc": true,
+      "acc": true
+    },
+    "copa_ca": {
+      "acc": true
+    },
+    "xstorycloze_ca": {
+      "acc": true
+    }
+  },
+  "n-samples": {
+    "copa_ca": {
+      "original": 500,
+      "effective": 500
+    },
+    "xstorycloze_ca": {
+      "original": 1511,
+      "effective": 1511
+    },
+    "arc_ca_easy": {
+      "original": 2376,
+      "effective": 2376
+    },
+    "catcola": {
+      "original": 1018,
+      "effective": 1018
+    }
+  },
+  "config": {
+    "model": "local-completions",
+    "model_args": {
+      "model": "julivert",
+      "tokenizer": "models-cache/qwen4-tokenizer",
+      "base_url": "http://127.0.0.1:8888/v1/completions",
+      "num_concurrent": 4,
+      "max_retries": 3,
+      "trust_remote_code": true
+    },
+    "batch_size": 1,
+    "batch_sizes": [],
+    "device": "cuda:0",
+    "use_cache": null,
+    "limit": null,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": {},
+    "random_seed": 0,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234
+  },
+  "git_hash": "ab746b6",
+  "date": 1797334554.4136515,
+  "pretty_env_info": "PyTorch version: 2.11.0+cu130\nIs debug build: False\nCUDA used to build PyTorch: 13.0\nROCM used to build PyTorch: N/A\n\nOS: Debian GNU/Linux 13 (trixie) (x86_64)\nGCC version: (Debian 14.2.0-19) 14.2.0\nClang version: Could not collect\nCMake version: Could not collect\nLibc version: glibc-2.41\n\nPython version: 3.11.16 (main, Sep  1 2026, 14:18:37) [Clang 22.1.3 ] (64-bit runtime)\nPython platform: Linux-7.0.2-6-pve-x86_64-with-glibc2.41\nIs CUDA available: False\nCUDA runtime version: No CUDA\nCUDA_MODULE_LOADING set to: N/A\nGPU models and configuration: No CUDA\nNvidia driver version: No CUDA\ncuDNN version: No CUDA\nIs XPU available: False\nHIP runtime version: N/A\nMIOpen runtime version: N/A\nIs XNNPACK available: True\nCaching allocator config: N/A\n\nCPU:\nArchitecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     2-8,11\nOff-line CPU(s) list:                    0,1,9,10\nVendor ID:                               AuthenticAMD\nModel name:                              AMD Ryzen 5 PRO 6650H with Radeon Graphics\nCPU family:                              25\nModel:                                   68\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                1\nFrequency boost:                         enabled\nCPU(s) scaling MHz:                      86%\nCPU max MHz:                             4566.3838\nCPU min MHz:                             412.6250\nBogoMIPS:                                6587.57\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nVirtualization:                          AMD-V\nL1d cache:                               192 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                3 MiB (6 instances)\nL3 cache:                                16 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: No microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n\nVersions of relevant libraries:\n[pip3] Could not collect\n[conda] Could not collect",
+  "transformers_version": "4.57.6",
+  "lm_eval_version": "0.4.12",
+  "upper_git_hash": null,
+  "tokenizer_pad_token": [
+    "<|endoftext|>",
+    "248044"
+  ],
+  "tokenizer_eos_token": [
+    "<|im_end|>",
+    "248046"
+  ],
+  "tokenizer_bos_token": [
+    null,
+    "None"
+  ],
+  "eot_token_id": 248046,
+  "max_length": 2047,
+  "task_hashes": {
+    "copa_ca": "37c8ebe560080e5593999a26863cab3cf8ef2f4a54b76f6b3accad1fdcf5ddee",
+    "xstorycloze_ca": "0bfe1c3d65130a15af1a100571294fb7c982c18b131caf0f093bad7da9e4a741",
+    "arc_ca_easy": "dbe7d378aa42a1815560a066214c78461f8b78f8f5ca33956496ce392730bf39",
+    "catcola": "5fe885809c1e7f4e06cc6a04e0e47a31ad648d795d94e74fd7bb6a08fbded96a"
+  },
+  "model_source": "local-completions",
+  "model_name": "julivert",
+  "model_name_sanitized": "julivert",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": null,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "total_evaluation_time_seconds": "853.3456843140302"
+}

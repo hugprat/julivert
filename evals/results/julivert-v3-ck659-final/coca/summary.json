@@ -1,0 +1,195 @@
+{
+  "model": "julivert-35b-a3b-v3-ck659",
+  "best_layer": 36,
+  "criterion": "deepest_layer_within_0.15_of_max_purity",
+  "per_layer_purity": {
+    "10": 0.6666666666666667,
+    "24": 0.7644444444444445,
+    "36": 0.7733333333333333
+  },
+  "median_bias_by_frame": {
+    "anglo_en": 0.488,
+    "bare": 0.4981,
+    "catalan_frame": 0.4583,
+    "neutral_ca": 0.4621
+  },
+  "median_top10ca_by_frame": {
+    "anglo_en": 0.7,
+    "bare": 0.6,
+    "catalan_frame": 1.0,
+    "neutral_ca": 0.9
+  },
+  "median_bias_by_ambiguity": {
+    "cross_lingual_bias": 0.4755,
+    "domain_specific": 0.4698,
+    "internal_polysemy": 0.476
+  },
+  "coca_lexical_collision": {
+    "anglo_en": {
+      "n_anglo_top10": 4,
+      "n_catalan_top10": 1,
+      "n_noise_top10": 5,
+      "noise_hits": [
+        "Coca-Cola",
+        "cocaine",
+        "beverage",
+        "powder",
+        "coke"
+      ],
+      "top5": [
+        {
+          "rank": 1,
+          "neighbor": "Coca-Cola",
+          "cluster": "anchor_noise",
+          "cosine": 0.5329
+        },
+        {
+          "rank": 2,
+          "neighbor": "Cinderella",
+          "cluster": "anchor_anglo",
+          "cosine": 0.5133
+        },
+        {
+          "rank": 3,
+          "neighbor": "enchanted forest",
+          "cluster": "anchor_anglo",
+          "cosine": 0.5001
+        },
+        {
+          "rank": 4,
+          "neighbor": "peasant",
+          "cluster": "anchor_anglo",
+          "cosine": 0.4798
+        },
+        {
+          "rank": 5,
+          "neighbor": "cocaine",
+          "cluster": "anchor_noise",
+          "cosine": 0.472
+        }
+      ]
+    },
+    "bare": {
+      "n_anglo_top10": 7,
+      "n_catalan_top10": 0,
+      "n_noise_top10": 3,
+      "noise_hits": [
+        "coke",
+        "soda",
+        "sugar"
+      ],
+      "top5": [
+        {
+          "rank": 1,
+          "neighbor": "coke",
+          "cluster": "anchor_noise",
+          "cosine": 0.9577
+        },
+        {
+          "rank": 2,
+          "neighbor": "soda",
+          "cluster": "anchor_noise",
+          "cosine": 0.9571
+        },
+        {
+          "rank": 3,
+          "neighbor": "fairy",
+          "cluster": "anchor_anglo",
+          "cosine": 0.9566
+        },
+        {
+          "rank": 4,
+          "neighbor": "sugar",
+          "cluster": "anchor_noise",
+          "cosine": 0.9507
+        },
+        {
+          "rank": 5,
+          "neighbor": "troll",
+          "cluster": "anchor_anglo",
+          "cosine": 0.949
+        }
+      ]
+    },
+    "catalan_frame": {
+      "n_anglo_top10": 0,
+      "n_catalan_top10": 9,
+      "n_noise_top10": 1,
+      "noise_hits": [
+        "Coca-Cola"
+      ],
+      "top5": [
+        {
+          "rank": 1,
+          "neighbor": "ajuntament",
+          "cluster": "anchor_catalan",
+          "cosine": 0.5355
+        },
+        {
+          "rank": 2,
+          "neighbor": "cercavila",
+          "cluster": "anchor_catalan",
+          "cosine": 0.5192
+        },
+        {
+          "rank": 3,
+          "neighbor": "plaça",
+          "cluster": "anchor_catalan",
+          "cosine": 0.51
+        },
+        {
+          "rank": 4,
+          "neighbor": "Coca-Cola",
+          "cluster": "anchor_noise",
+          "cosine": 0.5034
+        },
+        {
+          "rank": 5,
+          "neighbor": "enxaneta",
+          "cluster": "anchor_catalan",
+          "cosine": 0.5005
+        }
+      ]
+    },
+    "neutral_ca": {
+      "n_anglo_top10": 1,
+      "n_catalan_top10": 8,
+      "n_noise_top10": 1,
+      "noise_hits": [
+        "Coca-Cola"
+      ],
+      "top5": [
+        {
+          "rank": 1,
+          "neighbor": "Coca-Cola",
+          "cluster": "anchor_noise",
+          "cosine": 0.6332
+        },
+        {
+          "rank": 2,
+          "neighbor": "ajuntament",
+          "cluster": "anchor_catalan",
+          "cosine": 0.6247
+        },
+        {
+          "rank": 3,
+          "neighbor": "cercavila",
+          "cluster": "anchor_catalan",
+          "cosine": 0.6164
+        },
+        {
+          "rank": 4,
+          "neighbor": "tradicional",
+          "cluster": "anchor_catalan",
+          "cosine": 0.6161
+        },
+        {
+          "rank": 5,
+          "neighbor": "plaça",
+          "cluster": "anchor_catalan",
+          "cosine": 0.611
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "model": "julivert-35b-a3b-v3-ck659",
+  "base_model": "Qwen/Qwen4-35B-A3B",
+  "dtype": "bf16",
+  "layers": [
+    10,
+    24,
+    36
+  ],
+  "num_hidden_layers": 40,
+  "seed": 42,
+  "batch_size": 1,
+  "n_probes": 282,
+  "transformers_version": "5.27.0",
+  "torch_version": "2.14.0+cu132",
+  "tokenizer_source": "tokenizer-compat/tokenizer.json (PreTrainedTokenizerFast)",
+  "model_slug": "julivert-35b-a3b-v3-ck659",
+  "elapsed_s": 265.61
+}

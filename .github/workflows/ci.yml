@@ -1,0 +1,62 @@
+name: Julivert CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+  web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install and build web
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+  privacy-and-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for private paths or internal markers
+        run: |
+          python3 -c '
+          import pathlib, re, sys
+          bad_re = re.compile(
+              r"(/home/" + r"hugop|/volume1/" + r"IA|100\.(?:6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.|192\.168\.100\.|h-8" + r"2968|gx" + r"10-|hermes-" + r"ryhp|super" + r"cat)",
+              re.IGNORECASE,
+          )
+          hits = []
+          for p in pathlib.Path(".").rglob("*"):
+              if not p.is_file() or any(part in {".git", "node_modules", "dist"} for part in p.parts):
+                  continue
+              if p.as_posix() == ".github/workflows/ci.yml":
+                  continue
+              try:
+                  txt = p.read_text(encoding="utf-8")
+              except Exception:
+                  continue
+              for i, line in enumerate(txt.splitlines(), 1):
+                  if bad_re.search(line):
+                      hits.append(f"{p}:{i}: {line[:120]}")
+          if hits:
+              print("\n".join(hits))
+              sys.exit(1)
+          print("Hygiene check passed: 0 private/internal matches.")
+          '

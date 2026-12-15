@@ -1,0 +1,575 @@
+{
+  "model": "julivert",
+  "base_url": "http://127.0.0.1:8888/v1",
+  "summary": {
+    "total": 55,
+    "passed": 42,
+    "score_pct": 76.36,
+    "by_category": {
+      "cultura_tradicions": {
+        "passed": 22,
+        "total": 29
+      },
+      "dialectes": {
+        "passed": 10,
+        "total": 16
+      },
+      "catala_antic": {
+        "passed": 10,
+        "total": 10
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "cult_01",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 132,
+      "response": "# El folre en els castells\n\nEl **folre** és la segona planta de la construcció, és a dir, la que es col·loca **just damunt dels aguillets** (la primera planta).\n\n## Estructura de la construcció\n\nLa construcció d'un castell segueix l'ordre següent:\n\n1. **Pinya** — la base, formada pels peus de l'estructura.\n2. **Aguillets** — la primera planta, que es recolza sobre la pinya.\n3. **Folre** — la segona planta, que es recolza sobre els aguillets.\n4. **Manilles** — la tercera planta, que es recolza sobre el folre.\n5. **Enrere** — la part superior (tronc, campana, etc.).\n\n## Què el fa especial\n\nEl folre és una planta **molt més ampla** que els aguillets, perquè els castells de gamma extra (com el **Pilar de vuit amb folre**, el **Tres de deu amb folre**, etc.) necessiten una base més gran per suportar el"
+    },
+    {
+      "id": "cult_02",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 124,
+      "response": "# Manilla i folre en un castell\n\nSón dos elements de la **serradora** (el mecanisme que fa girar el pany), però ocupen posicions i funcions diferents:\n\n## Manilla\n- És la **part exterior visible** de la serradora, la que agafa la clau.\n- Té la **ranura** (o clau) on s'insereix la clau per girar-la.\n- Està subjectada a l'exterior de la porta o de la caixa del pany.\n\n## Folre\n- És la **part interior** de la serradora, la que queda darrere de la porta o dins de la caixa del pany.\n- Rep el moviment de la manilla i el **transmet al pany** (al bombí o al pestill) per obrir o tancar.\n- Té una **cavetat** (forat) on s'ajusta la clau.\n\n## En resum\n\n| | Manilla | Folre |\n|---|---|---|\n| **Posició** | Exterior (visible) | Interior (ocult) |\n| **Funció** |"
+    },
+    {
+      "id": "cult_03",
+      "category": "cultura_tradicions",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 136,
+      "response": "# La xanqueta en l'argot casteller\n\nLa **xanqueta** és una peça de fusta (o, en alguns casos, de material sintètic) que fa de **clau de volta** en la construcció d'una torre humana. Es col·loca al punt més alt de la torre, just sota el **manel** (el recordador), i és una de les peces més visibles i simbòliques de l'estructura.\n\n## Funció i importància\n\n- **Tanca la torre**: actua com a element de tancament de la volta, donant estabilitat a la part superior.\n- **És la peça de més càrrega**: suporta el pes del manel i, en alguns casos, el de l'enxanxa (el nen o nena que corona la torre).\n- **Simbolitza la culminació**: la col·locació de la xanqueta marca el punt més àlgid de la construcció, un moment d'alta tensió i precisió.\n\n## En l'argot casteller\n\nEn el llenguatge casteller, la xan"
+    },
+    {
+      "id": "cult_04",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 130,
+      "response": "# Salses típiques per a la calçotada\n\nLes dues salses més representatives que acompanyen els calçots en una calçotada són:\n\n1. **Salvitxada** (o *salvitxada*): és la salsa clàssica i indispensable de la calçotada. Es prepara amb tomàquets madurs, alls, avellanes (o ametlles) i pa torrat, que es trituren fins a obtenir una salsa espessa i sabrosa. El seu nom prové de la paraula «salvia», perquè antigament s'hi afegien fulles de salvia.\n\n2. **Cargolada** (o *cargolades*): és una variant de la salvitxada que porta, a més, cargols pelats i trossejats. Es tracta d'una salsa més completa i contundent, molt tradicional a la zona de Tarragona i l'Alt Camp.\n\nAquestes dues salses, juntament amb el calçot a la brasa, formen el nucli gastronòmic de la calçotada, una tradició catalana que es celebra especial"
+    },
+    {
+      "id": "cult_05",
+      "category": "cultura_tradicions",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 48,
+      "response": "El calçot té la seva **DOP (Denominació d'Origen Protegida)** a la vila de **Valls**, situada a la comarca del Tarragonès.\n\nLes seves festes grans es diuen **Fires de Valls** (o simplement **les Fires**), que se celebren cada any a l'agost i són unes festes populars declarades d'interès turístic."
+    },
+    {
+      "id": "cult_06",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 132,
+      "response": "# Sòl i varietats de la DOQ Priorat\n\n## El sòl: llicorella\n\nEl sòl característic del Priorat és la **llicorella**, una roca esquistosa de color fosc (negre o grisosos) barrejada amb quars. Aquesta composició li confereix unes propietats molt particular:\n\n- **Drenatge excel·lent**: l'esquist fracturat permet que l'aigua s'escorri ràpidament, cosa que estressa controladament la vinya i concentra els sabors en les baies.\n- **Retenció de calor**: la llicorella absorbeix la calor durant el dia i la desprèn a la nit, cosa que afavoreix la maduració completa de les raïms.\n- **Baixa fertilitat**: la seva naturalesa mineral i poc profunda obliga les arrels a penetrar molt en profunditat, cosa que dona complexitat als vins.\n\nAquest sòl, unit a un relleu abruptat i muntanyós, és un dels factors que fan que el Priorat sigui un territori de vinya"
+    },
+    {
+      "id": "cult_07",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 128,
+      "response": "# DO Montsant: capital i relació amb el Priorat\n\n## Capital\nLa capital de la **DO Montsant** és **Falset**, un municipi de la comarca del Priorat (Tarragona).\n\n## Relació territorial amb el Priorat\nLa relació és molt estreta:\n\n- **Envoltenament geogràfic**: La DO Montsant **envolta pràcticament tota la DOQ Priorat**, formant un anell o corona al voltant d'aquesta.\n- **Origen històric**: La DO Montsant va ser creada el **2001**, després que el Priorat (DOQ des de 2000) s'ampliés a tota la comarca. Es va decidir crear una denominació pròpia per a les vinyes que quedaven fora dels límits del Priorat però que compartien el mateix territori i característiques.\n- **Territori compartit**: La DO Montsant inclou vinyes situades a la comarca del Priorat i a altres comarques veïnes (Comarca de Tarragona, Conca de Barberà, etc"
+    },
+    {
+      "id": "cult_08",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 121,
+      "response": "# La Xarel·lo: la varietat blanca estrella de la DO Penedès\n\nLa **Xarel·lo** és, sense discussió, la varietat blanca més característica i emblemàtica de la DO Penedès. És una varietat autòctona catalana que s'ha adaptat excel·lentment al terra calcari i a l'ambient mediterrani d'aquesta zona.\n\n## Què s'hi elabora tradicionalment?\n\nLa Xarel·lo és la columna vertebral de l'**elaboració tradicional del cava** (escumós):\n\n- **Cava**: Forma part del \"trio clàssic\" amb la Macabeu i la Parellada. Aporta cos, estructura, acidesa i, sobretot, una nota de maduresa i complexitat que fa que el cava tingui caràcter.\n- **Vins tranquil·les**: En monovarietal, s'obtenen blancs amb una acidesa viva, cos mitjà i notes de fruita madura, herbes i, de vegades, un toc mineral.\n- **Vins de guarda**: La Xarel·lo"
+    },
+    {
+      "id": "cult_09",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 43,
+      "response": "La DO Siurana és una denominació d'origen catalana que té com a protagonista el vi. Es troba a la comarca del Baix Camp, a la província de Tarragona, concretament a la zona de la Serra de Siurana, al sud-est de la província."
+    },
+    {
+      "id": "cult_10",
+      "category": "cultura_tradicions",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 123,
+      "response": "# DO Montsià\n\nLa denominació d'origen que porta el nom d'una comarca de les Terres de l'Ebre és la **DO Montsià**, que pren el nom d'aquesta comarca del sud de la província de Tarragona.\n\nL'oliva amb què s'identifica principalment és la **Dolça de Lleida** (també coneguda com a *oliva de Lleida*), que és la varietat més representativa de la zona. Aquesta oliva es caracteritza per la seva mida mitjana-gran, coloració verdosa i un perfil d'oli de qualitat, suau i equilibrat.\n\nLa DO Montsià va ser reconeguda el **1991** i el seu àmbit geogràfic comprèn els municipis de la comarca del Montsià, on el cultiu de l'olivera té una tradició històrica arrelada a les condicions climàtiques mediterrànies i els sòls propis de la zona."
+    },
+    {
+      "id": "cult_11",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 123,
+      "response": "# Embotits típics de la matança del porc a Catalunya\n\nLa matança del porc és una tradició arrelada a moltes famílies catalanes, especialment al món rural. Aquests són els embotits més característics:\n\n## Botifarres\n- **Farcit** amb la mateixa carn picada del porc, condimentada amb sal, pebre i, de vegades, nous.\n- S'embolcalla en la mateixa tripa del porc.\n- Es pot menjar fresc (cuitat) o curat.\n\n## Xoriço\n- Condimentat amb **pimentó** (dolç o picant), que li dona el color vermell característic.\n- Es pot consumir fresc (a la graella o bullit) o sec/curat.\n\n## Fuet\n- Farcit en tripa fina i llarga.\n- Es **penja i es cura** durant setmanes o mesos.\n- El fuet sec és un dels embotits més emblemàtics de la cuina catalana.\n\n## Butifarra\n- La **butifarra negra** és molt"
+    },
+    {
+      "id": "cult_12",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 142,
+      "response": "# El caganer al pessebre\n\n## Qui és?\n\nEl **caganer** és una figura tradicional del pessebre català. Representa una persona (de vegades vestida amb roba tradicional catalana, com barret català i espardenyes) en actitud d'evacuar. És una figura que forma part de la cultura popular catalana des de fa segles, i se li atribueix un paper simbòlic de **bon auguri**: es creu que porta sort i fertilitat.\n\n## On es col·loca?\n\nEl caganer se situava **darrere del pessebre**, en un racó allunyat de la Sagrada Família, normalment a la part baixa o als marges del paisatge. No formava part de l'escena central, sinó que s'ubicava en un lloc discret, com si la persona hagués anat allà per fer les seves necessitats allunyada dels presents.\n\n## Origen i significat\n\n- **Origen**: Es remunta a tradicions rurals catalanes, possiblement relacionades amb el culte a la terra i la fertilitat.\n-"
+    },
+    {
+      "id": "cult_13",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 139,
+      "response": "# El Tió de Nadal\n\n## Què és?\n\nEl **Tió de Nadal** (o *Caga Tió*) és una tradició nadalenca molt arrelada a Catalunya, i també a altres territoris dels Països Catalans com les Illes Balears, el País Valencià i la Franja de Ponent.\n\nEs tracta d'un **tronc de fusta** que es decora amb una cara pintada, un barret de barretina i, de vegades, una manta o teulada per sobre. La tradició diu que el tió \"caga\" regals i dolços la nit de **Nadal (25 de desembre)** o la nit de **Nadal de dret (26 de desembre)**.\n\n## Com es fa cagar?\n\nEl procés és molt senzill i divertit:\n\n1. **S'ha de \"cagar\" el tió**: Es col·loca el tió al terra, cobert amb la manta.\n2. **Es colpeja el tió** amb un bastó o objecte similar mentre es canta una cançó típica, com:"
+    },
+    {
+      "id": "cult_14",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 127,
+      "response": "# Sant Esteve a Catalunya\n\nEl dia de **Sant Esteve** (26 de desembre) és una festivitat tradicional a Catalunya, especialment arrelada a les comarques gironines i a altres zones del país.\n\n## Plat tradicional: **Escudella i carn d'olla**\n\nEl plat més representatiu d'aquest dia és l'**escudella i carn d'olla**, un guisat tradicional compost per:\n\n- **Escudella**: brou de galets (macarrons tubulars) amb col, mongetes i altres verdures.\n- **Carn d'olla**: botifarra, pollastre, vedella, xai, etc.\n\nÉs un plat festiu i contundent, molt arrelat en la cultura catalana, especialment a les comarques gironines, on la tradició de menjar escudella el dia de Sant Esteve és molt arrelada.\n\nA més, a moltes famílies catalanes, el dia de Sant Esteve també se sol menjar **canelons** o plats de restes de les festes nadalenques."
+    },
+    {
+      "id": "cult_15",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 93,
+      "response": "# Instruments imprescindibles en una cobla\n\nUna cobla tradicional de sardanes està formada per **11 instruments**, que es distribueixen en tres grups:\n\n## Vent-metall\n- **Flabiol** (petit, amb tamborí)\n- **Tamborí** (associat al flabiol)\n- **Trompeta** (en fa, habitualment dues)\n- **Fiscorn** (en fa, un o dos)\n- **Fiscorn alt** (en si♭, un)\n\n## Vent-fusta\n- **Tenora** (o tible)\n- **Trombó** (o fagot)\n- **Oboè** (o oboe)\n\n## Corda\n- **Contrabaix** (o baix)\n\n## Teclat\n- **Teclat** (acordió o harmònium)\n\n---\n\n### Observacions importants\n\n- La **cobla completa** té els 11 instruments anteriors.\n- La **cobla curta** (o cobla reduïda) omet el fiscorn alt i el trombó, quedant amb 9"
+    },
+    {
+      "id": "cult_16",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 134,
+      "response": "# Els passos de la sardana\n\n## Característica principal: passos curts\n\nLa sardana es balla amb **passos curts i menuts**, a diferència d'altres danses catalanes com la contradança o l'ou, on els passos són més llargs i amples. Això és perquè la dansa es fa en **roda tancada** (el \"cercle\" o \"roda\"), i els passos curts permeten que els balladors, agarrats de les mans, puguin girar de manera fluida i coordinada sense trencar l'enllaç.\n\n## Estructura bàsica\n\n1. **Formació en roda**: els balladors s'agarran de les mans formant un cercle tancat.\n2. **El ball**: es fa girant en sentit horari (d'esquerra a dreta) al ritme de la gralla i el tamborí (o l'acordió, el flabiol, etc.).\n3. **El salt**: cada ballador fa un petit salt amb cada pas, coordinat amb els companys de la roda.\n4. **El"
+    },
+    {
+      "id": "cult_17",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 134,
+      "response": "La **Patum** és una festa popular declarada **Patrimoni Cultural Immaterial de la Humanitat** per la UNESCO. Es celebra a la ciutat de **Berga**, a la comarca del Berguedà (Barcelona).\n\nEs celebra cada **24 de juny** (dia de Sant Joan), i també els dies 23 i 25 de juny, i consta de diferents **sardanes** o representacions dins de la plaça de la Vila:\n\n- **La Plens** (o Ball dels Plens): un ball col·lectiu amb màscares i vestits de colors.\n- **La Cobla de Bastons**: un grup de personatges que ballen amb bastons.\n- **La Cobla de Diables**: personatges disfressats de diables amb tridents i caputxes.\n- **La Cobla de Gitanes**: ball amb vestits de gitana.\n- **La Cobla de Turcs**: ball amb vestits orientals.\n- **La Cobla de Maitines**: ball amb vestits de maitins.\n- **La Cobla de Cavallets**: ball amb cav"
+    },
+    {
+      "id": "cult_18",
+      "category": "cultura_tradicions",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 130,
+      "response": "# Els Maces de la Patum\n\nLes figures que ballen amb maces enceses de foc d'artifici són els **Maces**, una de les figures més emblemàtiques i espectaculars de la **Patum de Berga**, declarada Patrimoni Oral i Immaterial de la Humanitat per la UNESCO.\n\n## Descripció\n\nEls Maces són un grup de balladors que porten **maces de fusta** amb la punta embolcallada amb material inflamable (tradicionalment roba o drap impregnat), que s'encenen amb **foc d'artifici** mentre ballen. Les maces enceses giren i es llancen a l'aire creant un efecte pirotècnic impressionant.\n\n## Característiques principals\n\n- **Nombre**: Tradicionalment n'hi ha un nombre limitat (històricament 12 o més).\n- **Ball**: Ballen en formació, girant les maces enceses al ritme de la música de la Patum.\n- **Perill**: És una de les figures més arriscades, ja que les maces ences"
+    },
+    {
+      "id": "cult_19",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 137,
+      "response": "# La cremà de les Falles\n\nLa **cremà** és l'acte final i més emblemàtic de les **Falles de València**, on es crema el monument faller que s'ha anat construint al llarg de les festes.\n\n## Què és exactament?\n\n- Es tracta de la **destrucció controlada** del monument (la \"falla\"), que està fet de materials inflamables com fusta, cartró, pasta de paper i altres elements.\n- La falla es crema **a la nit del 19 de març**, que és el **dia de San José** (Sant Josep), patró dels fusters i, per extensió, dels fallers.\n- El monument es crema **a les 00:00 hores** (o just a mitjanit), i el foc s'encén amb un **foc de llum** (una petita flama) que es transmet de manera simbòlica.\n\n## Quan té lloc?\n\n- **19 de març**, a la mitjanit.\n- Les Falles comencen el **15 de març** i"
+    },
+    {
+      "id": "cult_20",
+      "category": "cultura_tradicions",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 138,
+      "response": "# Elements essencials de la nit de Sant Joan a Catalunya\n\nLa nit del 23 al 24 de juny és una de les festes més arrelades a Catalunya. Aquests són els elements que no poden faltar:\n\n## Foc i llum\n- **Creu de Sant Joan**: una creu de branques de millores (fanals) que s'encén, sovint penjada a balcons, carrers o places.\n- **Falòs**: foc gran que es fa a platges, muntanyes o places, al voltant del qual es balla.\n- **Cacles**: canyes de canya o bambú amb roba vella o draps que s'encenen i es fan girar.\n- **Petards i focs artificials**: des de les clàssiques coetes fins a llançacohetes i petards de tota mena.\n\n## Tradicions i rituals\n- **Saltar el foc**: saltar les flames (o la seva ombra) per purificar-se i garantir bona sort.\n- **Ballar al voltant del foc**: dansa comuna, sovint amb"
+    },
+    {
+      "id": "cult_21",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 122,
+      "response": "# Els dolços de la castanyada\n\nLa castanyada és una tradició catalana que se celebra especialment el **31 d'octubre**, i els seus dolços emblemàtics són:\n\n- **Castanyes** assades (les més representatives)\n- **Panellets** (bolletes fetes de massa de patata o moniatos, cobertes de pinyons o ametlles)\n- **Mellizoques** (pastisset de fruita seca)\n- **Moniatos** (batata) assats\n\n## Qui els ven?\n\nTradicionalment, aquests dolços els venen les **castanyeres** (o castanyers), que són dones —i homes— que surten al carrer amb un **braser** (un recipient metàl·lic amb carbó encès) per vendre castanyes calentes. Aquestes venedores ambulants són una imatge molt arrelada de la ciutat, especialment a Barcelona i altres ciutats catalanes.\n\nA més de les castanyes, també es poden trobar panellets i altres dolços en **pastisseries i fleques**, que els"
+    },
+    {
+      "id": "cult_22",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 126,
+      "response": "# Ingredients del pa amb tomàquet ben fet\n\nEls ingredients bàsics són pocs, però la qualitat de cadascun és clau:\n\n- **Pa** — Idealment pa de pagès o de massa mare, amb crosta cruixent i molla porosa.\n- **Tomàquet madur** — Tomàquet de temporada, ben vermell i carnós.\n- **All** — Un gra, tallat a la meitat (per fregar la crosta).\n- **Oli d'oliva verge extra** — Un bon raig per sobre.\n- **Sal** — Una mica de sal gruixuda sobre el tomàquet ratllat.\n\n## El procés que fa la diferència\n\n1. **Fregar el pa amb l'all** — Només la crosta, amb el gra d'all tallat, perquè impregnï l'aroma sense deixar trossos.\n2. **Ratllar el tomàquet** — Directament sobre el pa, amb el ratllat fi, per obtenir una polpa fina que s'impregni bé.\n3. **Sal i oli** — La sal s'afe"
+    },
+    {
+      "id": "cult_23",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 105,
+      "response": "La **muixeranga** és una manifestació cultural popular catalana que consisteix en la construcció de figures humanes (torres) amb el cos, amb una forta càrrega simbòlica i festiva. Es tracta d'una dansa tradicional que combina música, moviment i arquitectura humana, amb elements que recorden a les danses ritualistes i a les tradicions populars mediterrànies.\n\nLa vila on es conserva i s'ha mantingut viu és **Algemesí**, al l'Alacantí (la Marina Alta), on la muixeranga és una tradició que s'ha transmès de generació en generació. A Algemesí, la muixeranga forma part de les festes patronals i és una de les expressions més reconegudes de la cultura popular valenciana."
+    },
+    {
+      "id": "cult_24",
+      "category": "cultura_tradicions",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 128,
+      "response": "# Personatges protagonistes d'un correfoc\n\nEls personatges protagonistes d'un correfoc són els **diables** (o diables), que són les persones que corren pels carrers amb vestits de diable i porten les **espelmes** (o canyes amb pólvora) que encenen les llums i les espurnes.\n\nA més dels diables, els protagonistes inclouen:\n\n- **Diables de foc** (o diables de canya): els que porten les canyes amb pólvora i les encenen.\n- **Diables de llum** (o diables de llum): els que porten les espelmes.\n- **Diables de foc** (o diables de foc): els que porten les espelmes i les encenen.\n- **Diables de llum** (o diables de llum): els que porten les espelmes i les encenen.\n- **Diables de foc** (o diables de foc): els que porten les espelmes i les encenen.\n- **Diables de llum** (o diables de"
+    },
+    {
+      "id": "cult_25",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 87,
+      "response": "# Gegantons en una cercavila\n\nEls **gegantons** (o gegantets) són figures que acompanyen els gegants en cercaviles, balls i actes festius. Solen ser:\n\n- **Nens i nenes** (infants) que ballen al costat dels gegants, representant sovint els fills o familiars dels gegants.\n- **Gegantons** de mida reduïda, que poden ser parelles o grups més petits.\n- En algunes tradicions, també poden acompanyar-los **capgrossos**, **diables** o altres figures del seguici festiu.\n\nEn resum, els acompanyants més habituals són els **gegantons infantils**, que donen continuïtat i dinamisme a la dansa dels gegants."
+    },
+    {
+      "id": "cult_26",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 138,
+      "response": "# Festival de Havaneres de Calella de Palafrugell\n\nEl festival de havaneres més conegut de la Costa Brava té lloc a **Calella de Palafrugell**, una vila pesquera del Baix Empordà.\n\n## El festival\n\nDes de l'any 1961, cada estiu (normalment al juliol), Calella de Palafrugell acull el **Festival de Havaneres**, que es celebra al passeig de la platja i atrau tant a visitants com a grups musicals de tot el territori.\n\n## El ritme identificatiu: el *boira*\n\nEl festival s'identifica amb el **boira**, un ritme musical tradicional de la Costa Brava. Es tracta d'un estil rítmic i melòdic que s'ha convertit en un dels símbols més representatius de la cultura popular d'aquesta zona.\n\n## El context cultural\n\nAquest festival forma part d'un conjunt de tradicions musicals que inclouen:\n- **Havaneres**: cançons marineres d'origen cubà que van arribar a la Costa Brava amb els"
+    },
+    {
+      "id": "cult_27",
+      "category": "cultura_tradicions",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 126,
+      "response": "# El rom al final de la cantada d'havaneres\n\nTradicionalment, al final d'una cantada d'havaneres se serveix **rom** (especialment el rom blanc o daurat) acompanyat de **café** o **infusions**. Aquest costum forma part de la tradició popular catalana i provençal.\n\n## Context cultural\n\n- Les havaneres són cançons populars de mariners, com *El vaixell de paper* o *El barc de la senyora*.\n- La cantada sol acabar amb el **cremà**, que és el moment en què es serveix el rom.\n- El cremà també inclou, en moltes ocasions, **pastissets** o **galetes** per acompanyar la beguda.\n\n## Exemple d'ús\n\n> *\"Quan van acabar la cantada, van fer el cremà i van repartir el rom entre tots els assistents.\"*\n\nAquest costum és especialment visible en festes populars com les **festes majors** de pobles costaners catalans."
+    },
+    {
+      "id": "cult_28",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 116,
+      "response": "# Els Pastorets\n\nL'obra de teatre tradicional per Nadal a Catalunya és **Els Pastorets**, una representació religiosa que combina elements dramàtics i musicals.\n\n## Origen i tradició\n- Té arrels medievals i es representa des del segle XVII-XVIII.\n- Es representa a esglésies, teatres i centres culturals durant les festes nadalenques.\n- La versió més coneguda és la de **José Maria Penella i Girona** (1917).\n\n## Personatges principals\n- **Sant Josep** i **la Verge Maria**\n- **Els pastorets** (els pastors que van a Betlem)\n- **L'Àngel** (que anuncia el naixement de Jesús)\n- **El Diable** (que intenta temptar els personatges)\n- **Els Reis Mags** (Melcior, Gaspar i Baltasar)\n- **Herodes** (el rei que persegueix el nen Jesús)\n- **Els animals** (ovelles, bous, ases)\n\nL'obra combina diàleg, música i"
+    },
+    {
+      "id": "cult_29",
+      "category": "cultura_tradicions",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 126,
+      "response": "# La Marató de TV3\n\nLa **Marató de TV3** és una campanya solidària anual organitzada per Televisió de Catalunya (TV3) que consisteix en una emissió especial de llarga durada —normalment unes 12 hores ininterrompudes— en què es recullen donatius del públic a través de diversos canals: telefònics, SMS, transferència bancària, en efectiu en determinats establiments, etc.\n\n## A què es dedica la recaptació?\n\nEls fons recaptats es destinen **exclusivament a la investigació biomèdica** d'una malaltia o àmbit de salut concret, escollit cada any. La recaptació es canalitza a través de la **Fundació Marató de TV3**, que gestiona els fons i els assigna a projectes de recerca.\n\n## Característiques principals\n\n- **Temàtica anual**: Cada any la Marató s'enfoca en una malaltia o àmbit sanitari específic (el càncer, la malaltia d'Alzheimer, la"
+    },
+    {
+      "id": "dial_30",
+      "category": "dialectes",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 10,
+      "response": "En la meua variant, la forma és **«aquest»** i **«aquí»**."
+    },
+    {
+      "id": "dial_31",
+      "category": "dialectes",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 20,
+      "response": "**Avui** és la forma valenciana per a \"avui\" (today).\n\nExemple:\n**Avui** fa molt de sol i anirem a la platja."
+    },
+    {
+      "id": "dial_32",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 97,
+      "response": "## Demostratius valencians per a «aquest» (llibre a prop de l'oient)\n\nEn valencià, els demostratius s'organitzen en tres graus de proximitat:\n\n| Proximitat | Masculí | Femení |\n|---|---|---|\n| **A prop de qui parla** (1a persona) | **este** | **esta** |\n| A prop de l'oient (2a persona) | **aqueixe** | **aqueixa** |\n| Lluny de tots dos (3a persona) | **aqueix** / **aquel** | **aqueixa** / **aquella** |\n\n### La resposta concreta\n\nSi parlem d'un **llibre** (masculí) que està **a prop de l'oient**, el demostratiu corresponent és:\n\n> **aqueixe**\n\nExemple:\n> «**Aqueixe** llibre que tens a la mà és molt interessant.»\n\n### Matís important\n\n- **Este / esta** → a prop de **qui parla** (el primer grau de proximitat).\n- **Aqueixe / aqueixa** → a"
+    },
+    {
+      "id": "dial_33",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 65,
+      "response": "En valencià, la paraula més habitual per a 'gairebé' és **'gairebé'**, que s'escriu igual que en català central. No hi ha una variant ortogràfica diferent en valencià per a esta paraula.\n\n**Exemple:**\n> *Gairebé* hem acabat el treball, només ens falta la conclusió.\n\nTambé es pot fer servir **'quasi'** com a sinònim, tot i que 'gairebé' és la forma més natural i freqüent en el valencià."
+    },
+    {
+      "id": "dial_34",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 107,
+      "response": "## Primera persona del singular (jo) — Present d'indicatiu\n\nEn valencià, la conjugació de la primera persona del singular del present d'indicatiu segueix les terminacions següents:\n\n| Tipus de verb | Terminació | Exemple |\n|---|---|---|\n| **1a conjugació (-ar)** | **-e** | jo cant**e** |\n| **2a conjugació (-er)** | **-c / -c** | jo venc / jo temc |\n| **3a conjugació (-ir)** | **-c / -c** | jo vinc / jo sentc |\n\n### Exemple amb *cantar*:\n\n> **Jo cante.**\n\nAixí, per exemple:\n- *Jo cante cada matí.*\n- *Jo cante molt bé.*\n\n### Observació important:\nEn valencià, la terminació de la primera persona del singular per a la primera conjugació (-ar) és **-e**, no **-o** com en castellà. Per exemple:\n- *Jo cante* (no *canto*)\n- *Jo parle* (no *hablo*)\n- *Jo mire*"
+    },
+    {
+      "id": "dial_35",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 59,
+      "response": "A les Illes Balears, en lloc de l'article **« el »** s'usa **« es »**, i en lloc de **« la »** s'usa **« sa »**.\n\nPer exemple:\n- **« el llibre »** → **« es llibre »**\n- **« la casa »** → **« sa casa »**\n\nAixí mateix, les formes contractades també canvien:\n- **« del »** (de + el) → **« des »**\n- **« de la »** → **« de sa »**\n\nAixí, **« del mercat »** es diu **« des mercat »**, i **« de la mare »** es diu **« de sa mare »**."
+    },
+    {
+      "id": "dial_36",
+      "category": "dialectes",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 122,
+      "response": "A les Illes Balears, el verb que s'usa tradicionalment per \"començar\" és **\"començar\"** mateix, però en l'ús col·loquial balear és molt freqüent el verb **\"començar\"** en formes com:\n\n- **\"Començar\"** (invariante en molts parlars): *\"Començar a ploure.\"*\n- **\"Començar\"** amb construcció pronominal: *\"Es comença a fer tard.\"*\n\nTanmateix, el tret més característic del balear en aquest sentit és l'ús del verb **\"començar\"** seguit de **\"a\"** + infinitiu, igual que en català general, però amb una tendència a fer servir **\"començar\"** en lloc de **\"iniciar\"** o **\"començar\"** en registres més formals.\n\nUn altre verb que apareix en alguns parlars balears, especialment a Menorca, és **\"començar\"** en formes com *\"començar a fer\"* o *\"començar a anar\"*, que reflecteixen la conservació de construccions més arcaiques.\n\nEn resum: el"
+    },
+    {
+      "id": "dial_37",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 81,
+      "response": "A les Illes Balears, la forma que s'utilitza és **«aquest»** (o **«aqueste»** en alguns contextos), que és la mateixa que en català normatiu. No hi ha una variant dialectal específica per a aquest demostratiu.\n\nEl que sí que canvia en balear és la **pronunciació**: per exemple, la «-t» final de «aquest» pot pronunciar-se de manera diferent, i les vocals poden tenir un timbre més tancat o obert segons la illa (mallorquí, menorquí, eivissenc). Però la **forma escrita** és la mateixa."
+    },
+    {
+      "id": "dial_38",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 125,
+      "response": "A Mallorca, l'àpat del matí es diu **\"esmorzar\"**, igual que en català central. Però el que hi ha darrere d'aquesta paraula és una mica diferent.\n\n**Què es menja a Mallorca:**\n\n- **Cafè amb llet** (o \"cafè amb llet i pa amb tomàquet\")\n- **Pa amb tomàquet** (el clàssic de tota la vida)\n- **Cafè amb llet i un \"cresc\"** (un pastís de fulls de pasta brisa farcit de crema o xocolata)\n- **Cafè amb llet i un \"cresc\"** o **\"cresc\"** (un pastís de fulls de pasta brisa farcit de crema o xocolata)\n- **Cafè amb llet i un \"cresc\"** o **\"cresc\"** (un pastís de fulls de pasta brisa farcit de crema o xocolata)\n\n**Com ho diríem en català central:**\n\n- **Cafè amb llet** (o \"cafè amb llet i pa amb tomàquet"
+    },
+    {
+      "id": "dial_39",
+      "category": "dialectes",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 10,
+      "response": "En català nord-occidental, la paraula 'aquí' es diu **ací**."
+    },
+    {
+      "id": "dial_40",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 64,
+      "response": "En català nord-occidental, la paraula 'noi' es diu **noi** igual que en la variant central i balear. No hi ha una diferència lèxica en aquest cas.\n\nTanmateix, en alguns parlars nord-occidentals (com el rossellonès o el valencianà septentrional), es pot fer servir **xiquet** o **nen** com a sinònim, però 'noi' és la forma més generalitzada i estàndard en tot el domini lingüístic."
+    },
+    {
+      "id": "dial_41",
+      "category": "dialectes",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 36,
+      "response": "En català nord-occidental, 'la noia' es diu **'la nòia'**.\n\nLa principal diferència és la pronunciació de la 'i' àtona, que en aquesta variant es pronuncia com una 'o' oberta (/ɔ/), donant lloc a la forma 'nòia'."
+    },
+    {
+      "id": "dial_42",
+      "category": "dialectes",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 31,
+      "response": "En català nord-occidental, el verb 'arribar' es diu igual: **arribar**.\n\nPer exemple:\n- *Vaig arribar a temps.*\n- *Arribarem demà al matí.*\n\nAquesta variant no presenta cap canvi lèxic en aquest verb."
+    },
+    {
+      "id": "dial_43",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 81,
+      "response": "L'Alguerès, la llengua de l'Alguer, és una varietat del català que ha estat sotmesa a una forta influència del sard, especialment en el vocabulari i la fonètica. Tot i això, la gramàtica i la sintaxi segueixen sent essencialment catalanes. La situació actual és que l'Alguerès és una llengua minoritària, amb un ús restringit a la vida quotidiana i a la comunicació informal, mentre que el català normatiu i l'italià tenen un paper més prominent en l'educació i els mitjans de comunicació."
+    },
+    {
+      "id": "dial_44",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 83,
+      "response": "Aquesta frase pertany al **valencià** (o dialecte valencià de la llengua catalana).\n\nEls trets característics que ho delaten són:\n*   **«Ací»**: En la norma estàndard (central/balear) s'escriu *aquí*, però en valencià es manté la forma *ací*.\n*   **«Xiquet»**: En la norma central s'utilitza *nino* o *nen*, mentre que *xiquet* és la forma típica del valencià.\n*   **«T'espere»**: El verb *esperar* en valencià s'utilitza sovint amb el significat d'«esperar» (en sentit de demorar-se o esperar algú), i la forma *espere* és pròpia d'aquest dialecte."
+    },
+    {
+      "id": "dial_45",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 59,
+      "response": "Aquesta frase pertany al **dialecte mallorquí** (o balear).\n\nEls trets característics que ho confirmen són:\n*   L'ús de l'article masculí **«es»** (en lloc de *el* del català central o *lo* del rossellonès).\n*   L'ús de la preposició **«a»** davant del possessiu femení **«sa»** (*a sa casa*), una construcció típica de les Illes Balears.\n*   La forma **«es seu»** per al possessiu masculí."
+    },
+    {
+      "id": "antic_01",
+      "category": "catala_antic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 12,
+      "response": "El vulgar se deleita en las cosas que ve con los sensibles."
+    },
+    {
+      "id": "antic_02",
+      "category": "catala_antic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 17,
+      "response": "Els béns que s'adquireixen en aquesta vida s'adquireixen com a coses de més gran preu i valor."
+    },
+    {
+      "id": "antic_03",
+      "category": "catala_antic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 11,
+      "response": "«una noia de tanta fermositat i tanta saviesa com era ella»."
+    },
+    {
+      "id": "antic_04",
+      "category": "catala_antic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 21,
+      "response": "«O quant serà que regaré les galtes amb aigua de plor amb les llàgrimes dolces? Contrició és la font d'on emanen.»"
+    },
+    {
+      "id": "antic_05",
+      "category": "catala_antic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 24,
+      "response": "«La ira engendra imprudència en l'home. Per la ira, la llibertat de la voluntat i l'enteniment en la deliberació. L'home irat no té pau.»"
+    },
+    {
+      "id": "antic_06",
+      "category": "catala_antic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 20,
+      "response": "«El noble esperit del rei En Jaume, com veia els fets de la seva vida, se'n va sentir molt satisfet.»"
+    },
+    {
+      "id": "antic_07",
+      "category": "catala_antic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 121,
+      "response": "«Com veu lo senyor rei que los seus eren venguts, hach gran goig e alegria».\n\n**Traducció al català actual:**\n\n«Quan el senyor rei va veure que els seus havien arribat, va tenir gran goig i alegria.»\n\n**Notes de traducció:**\n\n- **«com veu»** → «quan va veure»: en català actual, «com» en aquest context temporal s'expressa més naturalment amb «quan», i el verb es posa en passat (perfet perifràstic «va veure») per correspondre a la narració històrica.\n- **«eren venguts»** → «havien arribat»: «eren venguts» és un perfet d'infinitiu (o passiu) propi del català antic; en català actual s'usa el perfet compost actiu «havien arribat» (o «havien vingut»).\n- **«hach»** → «va tenir» / «va gaudir de»: «hach» és la forma arcaica de «havia» o «hagut» (del verb *haver"
+    },
+    {
+      "id": "antic_08",
+      "category": "catala_antic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 29,
+      "response": "«Com exi del lloch de Peralada, que no havia encara XI anys complits; e com fiu aquest libre el comenci, lla Deus merce era en temps de LX anys»."
+    },
+    {
+      "id": "antic_09",
+      "category": "catala_antic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 15,
+      "response": "«Sense bondat i justícia no tinguis esperança en Déu. L'esperança sana conforta, l'esperança malalta desconforta.»"
+    },
+    {
+      "id": "antic_10",
+      "category": "catala_antic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 16,
+      "response": "La senyora va suplicar al cavaller que, per la seva mercè, volgués socórrer la seva filla."
+    }
+  ]
+}

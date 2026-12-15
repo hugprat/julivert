@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sourceSections } from '../data/sources';
+---
+
+<BaseLayout
+  title="Fonts, crèdits i atribucions · Julivert"
+  description="Inventari complet de totes les fonts, datasets, models base, benchmarks, metodologies i autors utilitzats al projecte Julivert."
+>
+  <section class="hero">
+    <span class="eyebrow">Transparència i atribució</span>
+    <h1>Fonts, crèdits i atribucions</h1>
+    <p class="lead">
+      El projecte <strong>Julivert</strong> construeix sobre la feina oberta de moltes persones, equips de
+      recerca i comunitats. Aquí citem tots els models base, datasets, benchmarks, metodologies i eines
+      utilitzades, ordenats per funció, amb enllaç directe a la font original.
+    </p>
+    <nav class="toc" aria-label="Índex de seccions">
+      {sourceSections.map((sec) => (
+        <a href={`#${sec.id}`}>{sec.title}</a>
+      ))}
+    </nav>
+  </section>
+
+  {sourceSections.map((sec) => (
+    <section id={sec.id}>
+      <h2>{sec.title}</h2>
+      <div class="source-list">
+        {sec.items.map((item) => (
+          <article class="source-item">
+            <div class="source-head">
+              <span class="source-title">{item.name}</span>
+              <span class="source-meta">
+                {item.authors}
+                {item.license ? ` · Llicència ${item.license}` : ''}
+              </span>
+            </div>
+            <p class="source-desc">{item.description}</p>
+            {item.links.length > 0 && (
+              <div class="source-links">
+                {item.links.map((link) => (
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    {link.label} ↗
+                  </a>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <div class="callout">
+    <p>
+      <strong>Falta alguna font o referent català?</strong> Si coneixeu algun corpus, benchmark, gramàtica
+      oberta o autor que hauríem d'incloure o citar explícitament, digueu-nos-ho i l'afegirem de seguida.
+    </p>
+  </div>
+</BaseLayout>

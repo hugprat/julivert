@@ -1,0 +1,67 @@
+# Servidor intern del contenedor. El TLS el posa el proxy de borde (Traefik).
+{
+	admin off
+	auto_https off
+	persist_config off
+	servers {
+		trusted_proxies static private_ranges
+	}
+	log {
+		output file /var/log/caddy/error.log {
+			roll_disabled
+		}
+		level ERROR
+		format json
+	}
+}
+
+:8080 {
+	@logged not path /healthz
+	log @logged {
+		output file /var/log/caddy/access.log {
+			roll_disabled
+		}
+		format json
+	}
+
+	root * /srv
+
+	@locked {
+		not path /healthz
+		expression `"{$BASIC_AUTH_ENABLED:true}" == "true"`
+	}
+	basic_auth @locked {
+		{$BASIC_AUTH_USER:amics} {$BASIC_AUTH_HASH}
+	}
+	respond /healthz 200
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Cross-Origin-Opener-Policy same-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'"
+	}
+
+	@hashed path /_astro/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+
+	@html path / *.html */
+	header @html Cache-Control "public, max-age=0, must-revalidate"
+
+	file_server {
+		precompressed zstd br gzip
+	}
+
+	handle_errors {
+		@notfound expression {err.status_code} == 404
+		handle @notfound {
+			rewrite * /404.html
+			file_server {
+				precompressed zstd br gzip
+			}
+		}
+	}
+}

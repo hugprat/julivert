@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/source-serif-4';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">J</span>
+          <span>Julivert</span>
+          <span class="brand-sub">· Models oberts en català</span>
+        </a>
+        <nav class="nav" aria-label="Navegació principal">
+          <a href="/" aria-current={pathname === '/' ? 'page' : undefined}>Inici</a>
+          <a href="/datasets/" aria-current={pathname.startsWith('/datasets') ? 'page' : undefined}>Datasets</a>
+          <a href="/benchmarks/" aria-current={pathname.startsWith('/benchmarks') ? 'page' : undefined}>Benchmarks</a>
+          <a href="/fonts/" aria-current={pathname.startsWith('/fonts') ? 'page' : undefined}>Fonts i crèdits</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Julivert — Models de llenguatge oberts en català (Apache 2.0)</span>
+        <span>Versió v1 (text) · <a href="https://github.com/hugprat/julivert" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

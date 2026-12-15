@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  curatedDatasets,
+  decontaminationStats,
+  excludedFromSftV3,
+  sftV3Blocks,
+  sftV3Summary,
+} from '../data/datasets';
+
+const fmt = (n: number) => n.toLocaleString('ca-ES');
+---
+
+<BaseLayout
+  title="Datasets i descontaminació · Julivert"
+  description="Composició auditada del conjunt sft_v3 (35.676 exemples), corpus extractius curats (CC BY-SA 4.0), índex de descontaminació i política de llicències de Julivert."
+>
+  <section class="hero">
+    <span class="eyebrow">Dades auditables · sft_v3</span>
+    <h1>Datasets i descontaminació</h1>
+    <p class="lead">
+      El model <code>julivert-35b-a3b</code> (<code>v3-ck659</code>) s'ha entrenat amb el conjunt quirúrgic
+      <strong><code>sft_v3</code></strong>: <strong>{fmt(sftV3Summary.totalKept)} exemples</strong> nets
+      (empaquetats en {fmt(sftV3Summary.packedSequences)} seqüències i {sftV3Summary.assistantTokensM}M tokens
+      <code>assistant-only</code>), filtrats a partir de {fmt(sftV3Summary.totalRaw)} registres bruts.
+    </p>
+  </section>
+
+  <section>
+    <h2>Resum quantitatiu de <code>sft_v3</code></h2>
+    <div class="grid">
+      <article class="card">
+        <span class="tag tag-active">Volum net</span>
+        <h3>{fmt(sftV3Summary.totalKept)} exemples</h3>
+        <p>
+          Longitud <code>p10 / p50 / p90</code>: <strong>{sftV3Summary.p10} / {sftV3Summary.p50} / {sftV3Summary.p90}</strong> tokens.
+          Elimina el farciment telegràfic que causava oblit lèxic.
+        </p>
+      </article>
+      <article class="card">
+        <span class="tag tag-active">Replay general</span>
+        <h3>{sftV3Summary.replayPct}% ({fmt(sftV3Summary.replayCount)})</h3>
+        <p>
+          Inclou <code>alia_sft</code>, <code>MentorCA</code>, <code>oasst1_ca</code> i <code>arete_alignment</code>
+          per preservar raonament general, seguiment d'instruccions i conversa natural.
+        </p>
+      </article>
+      <article class="card">
+        <span class="tag tag-active">Descontaminació</span>
+        <h3>−{fmt(sftV3Summary.contamDropped)} contaminats</h3>
+        <p>
+          Filtrats contra {decontaminationStats.splitsCount} splits d'avaluació ({fmt(decontaminationStats.ngrams13)} 13-grames únics),
+          més {fmt(sftV3Summary.dedupDropped)} duplicats i {sftV3Summary.alienIdDropped} respostes amb identitat aliena.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Desglossament per font de <code>sft_v3</code></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Font</th>
+            <th>Bloc</th>
+            <th class="num">Brut</th>
+            <th class="num">Retingut</th>
+            <th class="num">Contam.</th>
+            <th class="num">p50 tok</th>
+            <th>Llicència / Hugging Face</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sftV3Blocks.map((row) => (
+            <tr>
+              <td><code>{row.source}</code></td>
+              <td>{row.category}</td>
+              <td class="num">{fmt(row.raw)}</td>
+              <td class="num"><strong>{fmt(row.kept)}</strong></td>
+              <td class="num">{row.contamDropped > 0 ? `−${fmt(row.contamDropped)}` : '0'}</td>
+              <td class="num">{row.p50Tokens}</td>
+              <td>{row.license} · {row.redistributableHf}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Corpus propis curats (100% extractius · CC BY-SA 4.0)</h2>
+    <p class="lead">
+      Extraccions deterministes sense generació sintètica sobre fonts obertes i històriques, preparades per
+      publicar-se a Hugging Face sota llicència <strong>CC BY-SA 4.0</strong> (<code>Cyberdinu/julivert-curated-ca</code>).
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Subconjunt</th>
+            <th class="num">Registres</th>
+            <th>Composició verificada</th>
+            <th>Llicència</th>
+          </tr>
+        </thead>
+        <tbody>
+          {curatedDatasets.map((item) => (
+            <tr>
+              <td><code>{item.name}</code></td>
+              <td class="num"><strong>{fmt(item.rows)}</strong></td>
+              <td>{item.composition}</td>
+              <td>{item.license}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Descontaminació auditable ({decontaminationStats.splitsCount} splits)</h2>
+    <div class="callout">
+      <p>
+        L'índex de descontaminació indexa <strong>{fmt(decontaminationStats.recordsIndexed)} registres</strong>
+        ({fmt(decontaminationStats.segmentsIndexed)} segments de text, <strong>{fmt(decontaminationStats.ngrams13)} 13-grames</strong>
+        i {fmt(decontaminationStats.exactHashes)} hashes exactes) de CLAM, CatalanBench, CatCoLA (validació i test),
+        FLORES, Mantinc, <code>eval250</code>, <code>banc-oralitat</code>, <code>coca-is-not-cocaine</code> i la suite
+        pròpia. En construir <code>sft_v3</code> es van eliminar <strong>{fmt(decontaminationStats.droppedTotal)}</strong>
+        exemples solapats (885 d'<code>alia_sft</code>, 391 de <code>parallel_es_ca</code>, 235 d'<code>instrucat</code> i 1 de <code>mentor_ca</code>).
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fonts excloses o descartades</h2>
+    <div class="source-list">
+      {excludedFromSftV3.map((ex) => (
+        <article class="source-item">
+          <div class="source-head">
+            <span class="source-title"><code>{ex.source}</code></span>
+          </div>
+          <p class="source-desc">{ex.reason}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div class="callout">
+    <p>
+      <strong>Política de llicències a Hugging Face:</strong> els lots sintètics interns generats amb models no
+      redistribuïbles queden exclosos dels repositoris de dades a Hugging Face. Només es distribueixen dades
+      extractives CC BY-SA 4.0 i la suite pròpia d'avaluació CC BY 4.0.
+    </p>
+  </div>
+</BaseLayout>

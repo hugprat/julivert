@@ -1,0 +1,28 @@
+{
+  "model": "julivert-35b-a3b-v3-ck659",
+  "source_file": "evals/results/julivert-v3-ck659-final/catalanbench/julivert/results_2026-12-15T12-50-01.015888.json",
+  "tasks": {
+    "copa_ca": {
+      "name": "copa_ca",
+      "sample_len": 500,
+      "acc,none": 0.774
+    },
+    "xstorycloze_ca": {
+      "name": "xstorycloze_ca",
+      "sample_len": 1511,
+      "acc,none": 0.7107875579086698
+    },
+    "arc_ca_easy": {
+      "name": "arc_ca_easy",
+      "sample_len": 2376,
+      "acc,none": 0.7495791245791246,
+      "acc_norm,none": 0.7251683501683501
+    },
+    "catcola": {
+      "name": "catcola",
+      "sample_len": 1018,
+      "acc,none": 0.6768172888015717,
+      "mcc,none": 0.08078856251256988
+    }
+  }
+}

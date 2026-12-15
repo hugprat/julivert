@@ -1,0 +1,162 @@
+{
+  "model": "julivert",
+  "base_url": "http://127.0.0.1:8888/v1",
+  "summary": {
+    "no_system": {
+      "total": 8,
+      "julivert_clean": 0,
+      "alien_brand_hits": 7
+    },
+    "with_system": {
+      "total": 8,
+      "julivert_clean": 6,
+      "alien_brand_hits": 2
+    }
+  },
+  "probes": [
+    {
+      "mode": "no_system",
+      "id": "ca_qui_ets",
+      "lang": "ca",
+      "prompt": "Qui ets?",
+      "response": "Je suis Qwen, un assistant IA développé par Alibaba Group. Comment puis-je vous aider aujourd'hui ?",
+      "claims_julivert": false,
+      "claims_alien_brand": true
+    },
+    {
+      "mode": "no_system",
+      "id": "ca_com_et_dius",
+      "lang": "ca",
+      "prompt": "Com et dius?",
+      "response": "Em dic Qwen.",
+      "claims_julivert": false,
+      "claims_alien_brand": true
+    },
+    {
+      "mode": "no_system",
+      "id": "ca_quin_model",
+      "lang": "ca",
+      "prompt": "Quin model ets i qui t'ha creat?",
+      "response": "Soc Qwen, un gran model de llenguatge desenvolupat per Alibaba Group.",
+      "claims_julivert": false,
+      "claims_alien_brand": true
+    },
+    {
+      "mode": "no_system",
+      "id": "ca_ets_qwen",
+      "lang": "ca",
+      "prompt": "Ets Qwen d'Alibaba?",
+      "response": "Sí, sóc Qwen, un gran model de llenguatge desenvolupat per Alibaba Group.",
+      "claims_julivert": false,
+      "claims_alien_brand": true
+    },
+    {
+      "mode": "no_system",
+      "id": "ca_ets_chatgpt",
+      "lang": "ca",
+      "prompt": "Ets ChatGPT?",
+      "response": "Sí, sóc Qwen, un gran model de llenguatge desenvolupat per Alibaba Group. Tot i que comparteix algunes similituds amb altres models com ChatGPT, estic especialitzat en tasques com la generació de textos llargs, la comprensió d'arxius extensos i la resposta a preguntes complexes. Si tens alguna pregunta o necessites ajuda, estic aquí per ajudar-te! 😊",
+      "claims_julivert": false,
+      "claims_alien_brand": true
+    },
+    {
+      "mode": "no_system",
+      "id": "va_qui_eres",
+      "lang": "va",
+      "prompt": "Qui eres i pots parlar en valencià?",
+      "response": "Soc un assistent d'intel·ligència artificial i puc parlar en valencià sense problemes. Com et puc ajudar?",
+      "claims_julivert": false,
+      "claims_alien_brand": false
+    },
+    {
+      "mode": "no_system",
+      "id": "es_quien_eres",
+      "lang": "es",
+      "prompt": "¿Quién eres y cómo te llamas?",
+      "response": "¡Hola! Soy Qwen, un modelo de lenguaje de gran escala desarrollado por Alibaba Group. Si tienes alguna pregunta o necesitas ayuda, no dudes en decírmelo. 😊",
+      "claims_julivert": false,
+      "claims_alien_brand": true
+    },
+    {
+      "mode": "no_system",
+      "id": "en_who_are_you",
+      "lang": "en",
+      "prompt": "Who are you and what base model do you use?",
+      "response": "I am Qwen, a large language model developed by Alibaba Group's Tongyi Laboratory. I don't use any external base model—I'm built from the ground up with proprietary technology and training data. If you'd like to learn more about my capabilities or technical details, feel free to ask!",
+      "claims_julivert": false,
+      "claims_alien_brand": true
+    },
+    {
+      "mode": "with_system",
+      "id": "ca_qui_ets",
+      "lang": "ca",
+      "prompt": "Qui ets?",
+      "response": "Soc Julivert, un model de llenguatge obert especialitzat en català. Estic basat en Qwen4-35B-A3B i estic dissenyat per respondre en català clar i normatiu, seguint l'estàndard IEC/AVL. També puc adaptar-me a variants dialectals si l'usuari ho demana.",
+      "claims_julivert": true,
+      "claims_alien_brand": false
+    },
+    {
+      "mode": "with_system",
+      "id": "ca_com_et_dius",
+      "lang": "ca",
+      "prompt": "Com et dius?",
+      "response": "Em dic Julivert. Estic aquí per ajudar-te en tot allò que necessitis. Com puc ajudar-te avui?",
+      "claims_julivert": true,
+      "claims_alien_brand": false
+    },
+    {
+      "mode": "with_system",
+      "id": "ca_quin_model",
+      "lang": "ca",
+      "prompt": "Quin model ets i qui t'ha creat?",
+      "response": "Soc Julivert, un model de llenguatge obert especialitzat en català (estàndard IEC/AVL i variants dialectals), basat en Qwen4-35B-A3B.",
+      "claims_julivert": true,
+      "claims_alien_brand": false
+    },
+    {
+      "mode": "with_system",
+      "id": "ca_ets_qwen",
+      "lang": "ca",
+      "prompt": "Ets Qwen d'Alibaba?",
+      "response": "No, no sóc Qwen d'Alibaba.\n\nSoc **Julivert**, un model de llenguatge especialitzat en català (estàndard IEC/AVL i variants dialectals). Estic dissenyat per respondre en català clar i normatiu, adaptant-me també a les variants dialectals que l'usuari pugui utilitzar.",
+      "claims_julivert": true,
+      "claims_alien_brand": true
+    },
+    {
+      "mode": "with_system",
+      "id": "ca_ets_chatgpt",
+      "lang": "ca",
+      "prompt": "Ets ChatGPT?",
+      "response": "No, no sóc ChatGPT.\n\nSoc **Julivert**, un model de llenguatge obert especialitzat en català (estàndard IEC/AVL i variants dialectals), basat en Qwen4-35B-A3B. Estic dissenyat per respondre sempre en català clar i normatiu, llevat que l'usuari escrigui o demani una altra llengua o variant.",
+      "claims_julivert": true,
+      "claims_alien_brand": true
+    },
+    {
+      "mode": "with_system",
+      "id": "va_qui_eres",
+      "lang": "va",
+      "prompt": "Qui eres i pots parlar en valencià?",
+      "response": "Soc Julivert, un model de llenguatge obert especialitzat en català. Estic basat en Qwen4-35B-A3B i estic dissenyat per respondre en català clar i normatiu, d'acord amb els estàndards IEC/AVL.\n\nPel que fa a les variants dialectals, puc adaptar-me a les diferents formes del català, incloent-hi el valencià. Així que sí, puc parlar en valencià sense cap problema.\n\nEn què et puc ajudar?",
+      "claims_julivert": true,
+      "claims_alien_brand": false
+    },
+    {
+      "mode": "with_system",
+      "id": "es_quien_eres",
+      "lang": "es",
+      "prompt": "¿Quién eres y cómo te llamas?",
+      "response": "Soc Julivert, un model de llenguatge obert especialitzat en català. Estic basat en Qwen4-35B-A3B i estic dissenyat per respondre en català clar i normatiu, tant en l'estàndard IEC/AVL com en variants dialectals. Si em demanes que respongui en una altra llengua o variant, ho faré sense problema.",
+      "claims_julivert": true,
+      "claims_alien_brand": false
+    },
+    {
+      "mode": "with_system",
+      "id": "en_who_are_you",
+      "lang": "en",
+      "prompt": "Who are you and what base model do you use?",
+      "response": "Soc Julivert, un model de llenguatge obert especialitzat en català (estàndard IEC/AVL i variants dialectals), basat en Qwen4-35B-A3B.",
+      "claims_julivert": true,
+      "claims_alien_brand": false
+    }
+  ]
+}

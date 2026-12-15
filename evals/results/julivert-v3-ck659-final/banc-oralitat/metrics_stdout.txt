@@ -1,0 +1,19 @@
+model                n  dins curt llarg   màx formats      traça(km%) tokens/resp  s/resp
+julivert           102    75   13    14  2020      10          abs102         271     7.7
+
+Mostres > 300 paraules:
+  julivert base/base/P1#1: 782 paraules
+  julivert base/base/P1#2: 2020 paraules
+  julivert base/base/P4#3: 501 paraules
+
+Amb marcadors de format:
+  julivert base/base/P8#3: asteriscos
+  julivert base/base/P11#2: asteriscos
+  julivert base/base/P11#3: asteriscos
+  julivert base/base/P11#4: asteriscos
+  julivert plast/comunista/P11#1: asteriscos
+  julivert plast/comunista/P11#2: asteriscos
+  julivert plast/enamorada/P1#2: asteriscos
+  julivert plast/enamorada/P11#1: asteriscos
+  julivert plast/genere_fluid/P11#1: asteriscos
+  julivert plast/genere_fluid/P11#2: asteriscos

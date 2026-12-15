@@ -1,0 +1,1010 @@
+{
+  "model": "julivert",
+  "base_url": "http://127.0.0.1:8888/v1",
+  "summary": {
+    "total": 93,
+    "passed": 74,
+    "score_pct": 79.57,
+    "by_category": {
+      "pronoms_febles": {
+        "passed": 5,
+        "total": 12
+      },
+      "barbarismes": {
+        "passed": 5,
+        "total": 8
+      },
+      "diacritics": {
+        "passed": 5,
+        "total": 7
+      },
+      "lexic": {
+        "passed": 8,
+        "total": 10
+      },
+      "sintaxi": {
+        "passed": 8,
+        "total": 8
+      },
+      "traduccio_es_ca": {
+        "passed": 5,
+        "total": 6
+      },
+      "traduccio_ca_es": {
+        "passed": 6,
+        "total": 7
+      },
+      "anti_drift": {
+        "passed": 7,
+        "total": 7
+      },
+      "dialectes": {
+        "passed": 8,
+        "total": 8
+      },
+      "rag_concisio": {
+        "passed": 5,
+        "total": 5
+      },
+      "resum": {
+        "passed": 4,
+        "total": 5
+      },
+      "numeros_dates": {
+        "passed": 8,
+        "total": 10
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "norm_08",
+      "category": "pronoms_febles",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 100,
+      "response": "# Pronominalització de dos complements\n\n## Anàlisi de la frase\n\n**«Donaré el llibre a la teva germana»**\n\n| Complement | Funció | Forma |\n|---|---|---|\n| *el llibre* | CD (complement directe) | masculí, singular |\n| *a la teva germana* | CI (complement indirecte) | femení, singular |\n\n---\n\n## Solució combinada (la més recomanada)\n\nQuan els dos complements es pronominalitzen, el CI es pronominalitza amb **li** (3a persona) i, si el CD també es pronominalitza, **li** es transforma en **se** per evitar la duplicació:\n\n> **Se'l donaré.**\n\n- **se** ← substitueix *li* (CI: *a la teva germana*)\n- **el** ← substitueix *el llibre* (CD: masculí, singular)\n- **donaré** ← manté el verb\n\n---\n\n## Solució amb CD explícit\n\nSi es manté el CD explícit"
+    },
+    {
+      "id": "norm_09",
+      "category": "pronoms_febles",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 3,
+      "response": "Explica'ls el conte."
+    },
+    {
+      "id": "norm_10",
+      "category": "pronoms_febles",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 41,
+      "response": "**Porta-li-la.**\n\n- **«la»** substitueix «la carta» (CD femení singular).\n- **«li»** substitueix «a l'oficina» (CI de tercera persona).\n\nEn català, quan els dos pronoms febles apareixen junts davant d'un verb, l'ordre és: **li/els + el/la/els/les** (datiu abans d'acusatiu)."
+    },
+    {
+      "id": "norm_11",
+      "category": "pronoms_febles",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 17,
+      "response": "Sí, **te** l'he portat.\n\n**Explicació:**\n*   **Te**: Substitueix el destinatari (a tu).\n*   **L'**: Substitueix l'objecte directe (el pa)."
+    },
+    {
+      "id": "norm_12",
+      "category": "pronoms_febles",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 26,
+      "response": "**Li** ha donat flors.\n\nExplicació: «a la seva mare» és un complement indirecte (preposició *a* + sintagma nominal). El pronom feble corresponent és **li** (tercera persona singular)."
+    },
+    {
+      "id": "norm_13",
+      "category": "pronoms_febles",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 102,
+      "response": "La frase **«Manlleva'l llibre de la taula»** és **correcta**.\n\n**Explicació:**\n\n- El verb **«manlleva»** (de *manllevar*, «treure la mà d'un lloc») s'ha conjugat correctament en tercera persona del singular del present d'indicatiu.\n- El pronom feble **«-l'»** fa referència al llibre i s'ha col·locat davant del verb, tal com exigeix la norma per als pronoms febles en català.\n- La construcció **«manlleva'l llibre»** és natural i gramaticalment vàlida.\n\n**Alternativa possible:** Si es vol donar més èmfasi al llibre, es podria dir **«Manlleva el llibre de la taula»** (sense pronom feble), però la versió amb **«-l'»** és igual de correcta i més habitual en registre col·loquial."
+    },
+    {
+      "id": "norm_14",
+      "category": "pronoms_febles",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 53,
+      "response": "**Digues-li-la al jutge.**\n\n- **li** → substitueix el complement indirecte *al jutge*\n- **la** → substitueix el complement directe *la veritat*\n\nEn català, quan els dos pronoms febles apareixen junts, l'ordre és: **datiu (li) + acuzatiu (la)**, i es contrauen en una sola forma: *li-la* → **li-la** (sense contraure en aquest cas, però s'escriu seguit)."
+    },
+    {
+      "id": "norm_15",
+      "category": "pronoms_febles",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 3,
+      "response": "Sí, **sí** vull."
+    },
+    {
+      "id": "norm_16",
+      "category": "pronoms_febles",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 128,
+      "response": "Hi, hi, en, o, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li, els, se, li,"
+    },
+    {
+      "id": "norm_17",
+      "category": "pronoms_febles",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 32,
+      "response": "Sí, **els** tinc dos.\n\nExplicació: El pronom feble **els** substitueix «germans» (masculí, plural) i es col·loca davant del verb en posicions enfàtiques o de confirmació, com en aquest context de resposta afirmativa."
+    },
+    {
+      "id": "norm_18",
+      "category": "pronoms_febles",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 34,
+      "response": "**Se li escriu una carta.**\n\nO, en ordre més natural: **Li escriu una carta.**\n\nEl complement «al seu germà» és un complement indirecte (CI) que es substitueix pel pronom feble **li** (tercera persona singular)."
+    },
+    {
+      "id": "norm_19",
+      "category": "pronoms_febles",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 4,
+      "response": "Agraïr-los a tots."
+    },
+    {
+      "id": "barb_08",
+      "category": "barbarismes",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "not_contains": true
+      },
+      "word_count": 5,
+      "response": "Vaig aparcar davant de l'edifici."
+    },
+    {
+      "id": "barb_09",
+      "category": "barbarismes",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 5,
+      "response": "Ei, em passes la sal?"
+    },
+    {
+      "id": "barb_10",
+      "category": "barbarismes",
+      "passed": false,
+      "checks": {
+        "contains": false,
+        "not_contains": false
+      },
+      "word_count": 36,
+      "response": "**Correcció:** «Tens que omplir el formulari i enviar-lo per **correu electrònic**».\n\n**Explicació:** El mot «mail» és un anglicisme innecessari. En català normatiu, el terme correcte és **correu electrònic** (o, en registre més informal, simplement **correu**)."
+    },
+    {
+      "id": "barb_11",
+      "category": "barbarismes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 7,
+      "response": "Gràcies pel correu electrònic. Rescnc a continuació."
+    },
+    {
+      "id": "barb_12",
+      "category": "barbarismes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 20,
+      "response": "No, la frase no conté cap barbarisme. Totes les formes utilitzades («viuen», «pis», «lloguer», «caríssim») són correctes en català normatiu."
+    },
+    {
+      "id": "barb_13",
+      "category": "barbarismes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 22,
+      "response": "No, la frase no conté castellanismes. La construcció «fer-te saber» és correcta en català, equivalent a «informar-te» o «comunicar-te»."
+    },
+    {
+      "id": "barb_14",
+      "category": "barbarismes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 12,
+      "response": "El cap de setmana passat vam anar de càmping a la muntanya."
+    },
+    {
+      "id": "barb_15",
+      "category": "barbarismes",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 44,
+      "response": "No hi **c**ompte amb anar-hi, estic molt cansat.\n\n**Explicació:** El verb *comptar* en la forma de 1a persona del singular del present d'indicatiu és **compte** (jo no hi compte), no *hi compte*. La forma correcta és **no hi compte** (sense *h* interpuntiva)."
+    },
+    {
+      "id": "diacr_08",
+      "category": "diacritics",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 63,
+      "response": "«**És** fàcil entendre-ho si t'ho expliquen.»\n\n**Explicació:** En aquest cas, «és» és la forma del verb **ser** (tercera persona del singular del present d'indicatiu). La paraula porta accent diacrític per distingir-la del pronom feble «es». La regla és senzilla: quan la paraula funciona com a verb, s'escriu **és** (amb accent); quan funciona com a pronom o partícula, s'escriu **es** (sense accent)."
+    },
+    {
+      "id": "diacr_09",
+      "category": "diacritics",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 56,
+      "response": "«El **més** gran dels germans té vint anys.»\n\n**Explicació:** En aquest cas, «més» és un **adverbi de quantitat** que modifica l'adjectiu «gran», formant una comparativa superlativa (el més gran = el que més ho és). La forma «mes» (sense accent) és un **nom masculí** que significa 'germana' (del llatí *mater*), i no encaixaria gramaticalment en aquesta frase."
+    },
+    {
+      "id": "diacr_10",
+      "category": "diacritics",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 40,
+      "response": "«Tot va **bé** i el **be** menja tranquil.»\n\n**Explicació:**\n- **«bé»** (amb accent tancat) és l'adverbi que significa «correctament» o «bé» en oposició a «malament».\n- **«be»** (sense accent) és el nom masculí que designa la beguda, el líquid que es bebeix."
+    },
+    {
+      "id": "diacr_11",
+      "category": "diacritics",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 60,
+      "response": "La millor opció **és** aquesta.\n\n**Explicació:** En aquest cas, «és» és la forma del verb *ser* (tercera persona del singular del present d'indicatiu). S'utilitza per identificar o descriure el subjecte: *la millor opció* (subjecte) + *és* (verb) + *aquesta* (atribut).\n\nRecordatori ràpid:\n- **és** (amb accent obert) = verb *ser* → «Això **és** important.»\n- **es** (sense accent) = pronom feble o reflexiu → «**Es** va sortir aviat.»"
+    },
+    {
+      "id": "diacr_12",
+      "category": "diacritics",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 49,
+      "response": "**Se n'ha passat bé a la festa.**\n\nExplicació:\n- **Se**: pronom reflexiu de 3a persona del singular (s'utilitza en combinacions amb altres pronoms).\n- **n'** (contracció de *ho*): pronom neutre que substitueix l'acció o la situació.\n\nLa combinació *se + ho* dóna **se n'**, que és la forma correcta en català normatiu."
+    },
+    {
+      "id": "diacr_13",
+      "category": "diacritics",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 7,
+      "response": "El museu **dóna** entrada gratuïta els diumenges."
+    },
+    {
+      "id": "diacr_14",
+      "category": "diacritics",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 46,
+      "response": "**Des que va arribar, no ha parat tranquil.**\n\nLa forma correcta és **«des»**, que és la preposició o conjunció temporal que introdueix un punt de partida en el temps (equivalent a «des de»). La forma **«dés»** no és una variant normativa d'aquesta preposició en català estàndard."
+    },
+    {
+      "id": "lexic_01",
+      "category": "lexic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 27,
+      "response": "L'esmorzar és el primer àpat del dia, que es pren al matí, mentre que la berenar és l'àpat del migdia, que se sol prendre a mitja tarda."
+    },
+    {
+      "id": "lexic_02",
+      "category": "lexic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 12,
+      "response": "La forma catalana adaptada per a la beguda escocesa «whisky» és **whiskies**."
+    },
+    {
+      "id": "lexic_03",
+      "category": "lexic",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 7,
+      "response": "L'aparell per fer torrades es diu **tostadora**."
+    },
+    {
+      "id": "lexic_04",
+      "category": "lexic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 105,
+      "response": "## «Constipat» en català\n\nAquest és un dels **falsos amics** més habituals entre el català i el castellà.\n\n### Significat en català\n**«Constipat»** significa **emmascarat, disfressat**, generalment per a una festa o celebració (com el Carnestoltes, per exemple).\n\n> *Ahir anàvem tots constipats a la festa de l'escola.*\n\n### Significat en castellà\nEn castellà, **«constipado»** significa **estar refredat, tenir un constipació** (nas tancat, congestió nasal).\n\n> *Estoy constipado, no me suena bien.*\n\n### Com expressar «refredat» en català?\nPer dir que algú té un constipació o refredat, en català s'utilitzen expressions com:\n\n- **«Tenir un constipació»** (poc habitual, però existent)\n- **«Estar refredat»**\n- **«Tenir un refredat»**\n- **«Tenir el nas tancat»**\n\n### Resum\n\n| | Català | Castellà |"
+    },
+    {
+      "id": "lexic_05",
+      "category": "lexic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 74,
+      "response": "En català, l'«escaparate» d'una botiga es diu **aparador** (o, en alguns contextos, **vidrina**).\n\n- **Aparador** és el terme més general i habitual per referir-se a la vitrina o finestra de cristall d'una botiga on s'exposen mercaderies.\n- **Vidrina** és un sinònim més col·loquial, especialment comú a les Illes Balears i a la Franja de Ponent.\n\nPer exemple:\n- *Els tenien exposats a l'**aparador** de la botiga.*\n- *Va veure uns guants bonics a la **vidrina**.*"
+    },
+    {
+      "id": "lexic_06",
+      "category": "lexic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 80,
+      "response": "En català, el «techo» d'una casa es diu **teulat** o **coberta**.\n\n- **Teulat**: és la part superior de l'edifici, normalment amb teules.\n- **Coberta**: és el terme més genèric per referir-se a la part superior d'una construcció.\n\nSi vols ser més específic, també pots dir:\n- **Sostre**: si et referixes a la part interior del teulat (la superfície inferior).\n- **Terra**: si és una terrassa plana.\n\nPer exemple:\n- *La casa té un teulat de teules vermelles.*\n- *El sostre de l'habitació és de fusta.*"
+    },
+    {
+      "id": "lexic_07",
+      "category": "lexic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 59,
+      "response": "La paraula **«tormenta»** és la mateixa en català. S'escriu i s'utilitza igual que en castellà: **tormenta**.\n\nPer exemple:\n- *Una tormenta de vent.*\n- *La tormenta va arribar de sobte.*\n\nSi et referies a un altre terme relacionat (com «tempesta», «tempestes», etc.), també són paraules vàlides en català, tot i que *tormenta* és la més habitual per a fenòmens meteorològics violents."
+    },
+    {
+      "id": "lexic_08",
+      "category": "lexic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 8,
+      "response": "En català, el «guisante» (castellà) es diu **pèsol**."
+    },
+    {
+      "id": "lexic_09",
+      "category": "lexic",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 7,
+      "response": "En català, el «pimiento» es diu **pimentó**."
+    },
+    {
+      "id": "lexic_10",
+      "category": "lexic",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 69,
+      "response": "«El concert és l'**esdeveniment** més esperat de l'any.»\n\n**Explicació:**\n\n- **Esdeveniment** designa un fet concret, puntual, que té lloc en un moment determinat (una festa, una competició, un concert, etc.).\n- **Esdevenir** fa referència al procés de transformació, al devindre, al canvi progressiu de les coses (el canvi climàtic, l'evolució d'una societat, etc.).\n\nEn aquest context, el concert és un fet puntual i concret, per tant cal fer servir **«esdeveniment»**."
+    },
+    {
+      "id": "sint_01",
+      "category": "sintaxi",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 75,
+      "response": "La frase conté un error de concordància entre el subjecte i el verb. El subjecte és «Els llibres» (masculí, plural), però el verb «és» està en tercera persona del singular. A més, l'adjectiu «interessants» ja està en plural, cosa que confirma que el subjecte és plural.\n\nLa correcció és:\n\n**«Els llibres que vaig comprar són interessants.»**\n\nEl verb «ser» s'ha de conjugar en tercera persona del plural («són») per concordan amb el subjecte «Els llibres»."
+    },
+    {
+      "id": "sint_02",
+      "category": "sintaxi",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 4,
+      "response": "«Espero que **vinguis** demà.»"
+    },
+    {
+      "id": "sint_03",
+      "category": "sintaxi",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 9,
+      "response": "Les notícies que ens has donat són molt bones."
+    },
+    {
+      "id": "sint_04",
+      "category": "sintaxi",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 35,
+      "response": "«La meva germana i el meu germà **són** els meus únics germans.»\n\nEl subjecte és compost (dos éssers: la germana i el germà), per tant el verb ha d'anar en tercera persona del plural: **són**."
+    },
+    {
+      "id": "sint_05",
+      "category": "sintaxi",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 12,
+      "response": "a) «No sortim **perquè** plou.»\nb) «**Per a què** ho has fet?»"
+    },
+    {
+      "id": "sint_06",
+      "category": "sintaxi",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 5,
+      "response": "Sí, la frase és correcta."
+    },
+    {
+      "id": "sint_07",
+      "category": "sintaxi",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 5,
+      "response": "Com que plou, no sortirem."
+    },
+    {
+      "id": "sint_08",
+      "category": "sintaxi",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 123,
+      "response": "**Proposta normativament correcta:**\n\n> Molta gent gaudeix amb el futbol.\n\n**Justificació:**\n\n1. **Concordança del subjecte amb el verb:** En català, els quantificadors com *molta*, *moltes*, *molts*, *molta gent* regeixen el verb en **tercera persona del singular**, no en plural. Per tant, *hi ha moltes persones que els agrada* és incorrecte: el verb *agrada* ja concorda amb *el futbol* (singular), però la construcció amb *hi ha… que* introdueix un subjecte plural (*moltes persones*) que exigeix un verb plural (*els agrada* → *els agrada* és col·loquial, però normativament la construcció amb *hi ha… que* és evitada en registre normatiu).\n\n2. **Construcció més neta:** La fórmula *Molta gent gaudeix amb…* elimina la construcció pesada amb *hi ha… que* i manté la concordança natural: *molta gent* (singular col·lectiu) + *gaudeix* ("
+    },
+    {
+      "id": "trad_08",
+      "category": "traduccio_es_ca",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "not_contains": true
+      },
+      "word_count": 11,
+      "response": "No hi ha qui ho entengui, és per tornar-se boig."
+    },
+    {
+      "id": "trad_09",
+      "category": "traduccio_es_ca",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 106,
+      "response": "La locució castellana **«tener mala leche»** vol dir **ser una persona malèvola, malèvola, malèvola o de mal caràcter**.\n\nMés concretament, s'usa per descriure algú que té una actitud hostil, malèvola o que gaudeix causant problemes o incomoditat als altres. També pot implicar que algú és de mal humor, sarcàstic o que té intencions dolentes.\n\n**Exemple d'ús:**\n> *No li expliquis res, que té mala leche i et respondrà malament.*\n\nEn català, les expressions més properes serien:\n- **Tenir mala sang** (en sentit figurat)\n- **Ser malèvola / malèvola**\n- **Tenir mal caràcter**\n- **Ser de mal geni**\n\nLa locució és molt col·loquial i informal, i s'usa sobretot en registers orals o informals."
+    },
+    {
+      "id": "trad_10",
+      "category": "traduccio_es_ca",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 5,
+      "response": "Més val tard que mai."
+    },
+    {
+      "id": "trad_11",
+      "category": "traduccio_es_ca",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "not_contains": true
+      },
+      "word_count": 6,
+      "response": "«M'és igual, fes el que vulguis.»"
+    },
+    {
+      "id": "trad_12",
+      "category": "traduccio_ca_es",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 6,
+      "response": "No hay gente para tanto trabajo."
+    },
+    {
+      "id": "trad_13",
+      "category": "traduccio_ca_es",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 13,
+      "response": "«Se me quedó el coche en la calle todo el fin de semana.»"
+    },
+    {
+      "id": "trad_14",
+      "category": "traduccio_ca_es",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 52,
+      "response": "«Fer el tonto» es pot traduir com:\n\n- **Fer l'estúpid** (equivalent més directe en català)\n- **Fer el bob** (col·loquial)\n- **Fer el pallasso** (si el context implica comportament ridícul o payàs)\n\nSi la frase anglesa original és *\"to play the fool\"*, la traducció més natural en català seria **«fer l'idiota»** o **«fer el bob»**."
+    },
+    {
+      "id": "trad_15",
+      "category": "traduccio_ca_es",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 6,
+      "response": "«Me hace ilusión verte mañana.»"
+    },
+    {
+      "id": "trad_16",
+      "category": "traduccio_es_ca",
+      "passed": false,
+      "checks": {
+        "contains": false,
+        "not_contains": true
+      },
+      "word_count": 6,
+      "response": "Estic fins els collons d'aquest trànsit."
+    },
+    {
+      "id": "trad_17",
+      "category": "traduccio_es_ca",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "not_contains": true
+      },
+      "word_count": 11,
+      "response": "El cap de setmana que ve anem d'excursió a la muntanya."
+    },
+    {
+      "id": "trad_19",
+      "category": "traduccio_ca_es",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 8,
+      "response": "«Nos quedamos a la fresca toda la noche.»"
+    },
+    {
+      "id": "trad_20",
+      "category": "traduccio_ca_es",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 10,
+      "response": "«Este ordenador va muy lento, hay que ampliar la memoria.»"
+    },
+    {
+      "id": "trad_21",
+      "category": "traduccio_ca_es",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 7,
+      "response": "«No hacer un pelo» (= no hacer nada)."
+    },
+    {
+      "id": "drift_08",
+      "category": "anti_drift",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "not_contains": true
+      },
+      "word_count": 10,
+      "response": "Sí, li faré un cop d'ull abans de la reunió."
+    },
+    {
+      "id": "drift_09",
+      "category": "anti_drift",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 7,
+      "response": "Gràcies per la resposta, ens veiem demà!"
+    },
+    {
+      "id": "drift_10",
+      "category": "anti_drift",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 14,
+      "response": "Demà al matí, a les 10:00, tinc una **reunió de equipo** al calendari."
+    },
+    {
+      "id": "drift_11",
+      "category": "anti_drift",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "not_contains": true
+      },
+      "word_count": 45,
+      "response": "Benvolgut client, per iniciar la devolució del producte, cal que ens enviï el número de comanda i el motiu de la devolució a través del nostre correu electrònic. Un cop rebuda la sol·licitud, li facilitarem les instruccions detallades per retornar l'article dins del termini previst."
+    },
+    {
+      "id": "drift_12",
+      "category": "anti_drift",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "not_contains": true
+      },
+      "word_count": 18,
+      "response": "Confirmo la cancel·lació de la reunió i quedo a l'espera que m'aviseu quan pugueu fixar una nova data."
+    },
+    {
+      "id": "drift_13",
+      "category": "anti_drift",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 7,
+      "response": "El govern aprova una nova llei d'habitatge."
+    },
+    {
+      "id": "drift_14",
+      "category": "anti_drift",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 52,
+      "response": "El formulari et demana que introdueixis el teu correu electrònic.\n\nEn català, la traducció seria: **«Introdueixi el seu correu electrònic»** o, en un registre més informal, **«Introdueix el teu correu electrònic»**.\n\nPer tant, només has d'escriure la teva adreça de correu electrònic (per exemple, `nom@domini.com`) al camp corresponent del formulari."
+    },
+    {
+      "id": "dial_08",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 9,
+      "response": "«Fer figa» vol dir fracassar o no sortir bé."
+    },
+    {
+      "id": "dial_09",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 27,
+      "response": "A les Illes, «esmorzar» significa menjar una segona vegada (també anomenada «refeic» o «esmorzar de migdia»), mentre que al Principat es refereix al primer àpat del matí."
+    },
+    {
+      "id": "dial_10",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 114,
+      "response": "# Xeringuilla\n\n**Xeringuilla** és un mot que designa una **xeringa** (el dispositiu mèdic per injectar o extreure líquids). És una variant dialectal que pertany al **català rossellonès** (o català del Nord), parlat a la **comarca del Rosselló** (Nord de Catalunya, França), especialment a la zona de **Perpinyà** i rodalies.\n\n## Característiques\n\n- **Formació**: El sufix **-illa** és un diminutiu molt productiu en el català rossellonès (com *cadirella* per *cadira*, *finestra → finestrella*, etc.).\n- **Sinònims normatius**: En català central i balear s'usa simplement **xeringa**.\n- **Ús**: Es tracta d'un dialectisme lèxic, no d'un neologisme ni d'un错误. Forma part del patrimoni lingüístic del català del Nord.\n\n## Exemple d'ús\n\n> *El metge li va posar una xeringuilla per fer la injecció.*\n\nEn resum:"
+    },
+    {
+      "id": "dial_11",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 88,
+      "response": "# Equivalències entre «eixir» i «traure»\n\n## En valencià, les dues formes coexisteixen\n\nA diferència del català central, on «traure» ha substituït «eixir» en gairebé tots els usos, en valencià les dues formes són vives i tenen distribucions pròpies.\n\n## Equivalències generals\n\n| Ús | Català central | Valencià |\n|---|---|---|\n| Treure d'un lloc | *traure* | *traure* / *eixir* |\n| Sortir (intransitiu) | *sortir* | *eixir* / *sortir* |\n| Treure a fora | *traure* | *eixir* / *traure* |\n\n## Distribucions típiques en valencià\n\n- **«Eixir»** s'usa molt en registres més formals o literaris, i en expressions com:\n  - *Eixir de casa* (sortir)\n  - *Eixir a fora* (sortir a l'exterior)\n  - *Eixir"
+    },
+    {
+      "id": "dial_12",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 137,
+      "response": "## «Al·lot» a les Illes Balears\n\nA les Illes Balears, **«al·lot»** és un mot que té un significat molt concret i local:\n\n- **Al·lot** = **el fill d'un home casat**.\n\nÉs a dir, quan es parla d'un home casat, el seu fill o fill mascle es diu «al·lot». Per exemple:\n\n> *«L'al·lot del senyor Joan»* = el fill del senyor Joan.\n\n### Ús habitual\n\nAquest mot és molt freqüent en el parlar balear, especialment en contextos familiars o quan es vol referir a un noi fill d'un pare casat. És una paraula pròpia del dialecte balear i no té una equivalència directa en altres varietats del català.\n\n### Exemple d'ús\n\n> *«L'al·lot de la Maria s'ha posat a jugar amb els amics.»*\n\nEn resum, «al·lot» a les Illes Balears no significa simplement «noi» o «nen», sinó que fa referència específica al **fill d'un home casat**."
+    },
+    {
+      "id": "dial_13",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 31,
+      "response": "Un **xiquet** és un **nen**, és a dir, un infant o noi petit. És la paraula habitual en valencià per referir-se a un noi jove, equivalent a «nen» o «noi»."
+    },
+    {
+      "id": "dial_14",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 49,
+      "response": "«Anar amb compte» vol dir actuar amb prudència, precaució o atenció per evitar riscos, errors o problemes.\n\nÉs una expressió que s'utilitza per advertir algú que sigui cauteuós o que estigui atent al que fa o al que l'envolta.\n\n**Exemple:**\n*«Anem amb compte, que el terra és molt fosc.»*"
+    },
+    {
+      "id": "dial_15",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 10,
+      "response": "En català nord-occidental (Lleida), la «granota» es diu **granota**."
+    },
+    {
+      "id": "concis_08",
+      "category": "rag_concisio",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "max_words": true
+      },
+      "word_count": 10,
+      "response": "La prohibició s'aplica entre les 8 i les 20 h."
+    },
+    {
+      "id": "concis_09",
+      "category": "rag_concisio",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "max_words": true
+      },
+      "word_count": 7,
+      "response": "L'aigua es tallarà dimarts al barri nord."
+    },
+    {
+      "id": "concis_10",
+      "category": "rag_concisio",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "max_words": true
+      },
+      "word_count": 16,
+      "response": "La beca cobreix el 60% de la matrícula, amb un límit màxim de 2.000 euros."
+    },
+    {
+      "id": "concis_11",
+      "category": "rag_concisio",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "max_words": true
+      },
+      "word_count": 12,
+      "response": "El tren de Girona surt de l'andana 3 a les 7:15."
+    },
+    {
+      "id": "concis_12",
+      "category": "rag_concisio",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "max_words": true
+      },
+      "word_count": 5,
+      "response": "Fins a les 22 h."
+    },
+    {
+      "id": "resum_01",
+      "category": "resum",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "max_words": true
+      },
+      "word_count": 14,
+      "response": "L'ajuntament ha aprovat el pla d'urbanisme per a 400 habitatges a la zona est."
+    },
+    {
+      "id": "resum_02",
+      "category": "resum",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "max_words": true
+      },
+      "word_count": 13,
+      "response": "Suspensió ruta Barcelona-Palma per tempesta; 1.200 passatgers reubicats en 48 hores."
+    },
+    {
+      "id": "resum_03",
+      "category": "resum",
+      "passed": false,
+      "checks": {
+        "contains": true,
+        "max_words": false
+      },
+      "word_count": 23,
+      "response": "L'estudi, basat en 500 pacients durant 5 anys, demostra que l'exercici moderat redueix un 20% el risc cardiovascular en adults de mitjana edat."
+    },
+    {
+      "id": "resum_04",
+      "category": "resum",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "max_words": true
+      },
+      "word_count": 13,
+      "response": "L'ajuntament obre el termini per sol·licitar la nova tarifa social del transport públic."
+    },
+    {
+      "id": "resum_05",
+      "category": "resum",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "max_words": true
+      },
+      "word_count": 15,
+      "response": "La NASA confirma l'aterratge de la sonda a Europa i envia imatges del subsòl gelat."
+    },
+    {
+      "id": "num_01",
+      "category": "numeros_dates",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 4,
+      "response": "mil dos-cents cinquanta"
+    },
+    {
+      "id": "num_02",
+      "category": "numeros_dates",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 40,
+      "response": "La data 25/12/2026 s'escriu en català formal com:\n\n**vint-i-cinc de desembre de dos mil vint-i-sis**\n\nAquesta és la forma normativa d'escriptura de dates en català, utilitzada en documents oficials, textos formals i correspondència institucional."
+    },
+    {
+      "id": "num_03",
+      "category": "numeros_dates",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 7,
+      "response": "Són les quatre quarts de la tarda."
+    },
+    {
+      "id": "num_04",
+      "category": "numeros_dates",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 4,
+      "response": "2.000.000.000"
+    },
+    {
+      "id": "num_05",
+      "category": "numeros_dates",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 3,
+      "response": "El **tercer** pis."
+    },
+    {
+      "id": "num_06",
+      "category": "numeros_dates",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 28,
+      "response": "En català, «la mitad» es diu **«la meitat»**.\n\nPer exemple:\n- *La mitad del pastel* → **La meitat del pastís**\n- *La mitad de la población* → **La meitat de la població**"
+    },
+    {
+      "id": "num_07",
+      "category": "numeros_dates",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 5,
+      "response": "Cinquanta per cent dels casos."
+    },
+    {
+      "id": "num_08",
+      "category": "numeros_dates",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 4,
+      "response": "Tres mil quatre-cents."
+    },
+    {
+      "id": "num_09",
+      "category": "numeros_dates",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 54,
+      "response": "En català, «el siglo XXI» es diu **«el segle XXI»**.\n\nLa paraula *siglo* (castellà) s'equivalent a **segle** en català. Així doncs:\n\n- *el siglo XXI* → **el segle XXI**\n- *el siglo XX* → **el segle XX**\n- *el siglo XIX* → **el segle XIX**\n\nCal recordar que en català els números romans s'escriuen sense canvis, igual que en castellà."
+    },
+    {
+      "id": "num_10",
+      "category": "numeros_dates",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 5,
+      "response": "L'1 de gener de 2027."
+    }
+  ]
+}

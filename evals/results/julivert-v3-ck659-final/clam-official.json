@@ -1,0 +1,95 @@
+{
+  "model": "julivert-v3-ck659-fp8",
+  "benchmarks": {
+    "sts_ca": {
+      "pearson": 0.7827,
+      "n": 100
+    },
+    "catcola": {
+      "mcc": 0.5253,
+      "accuracy": 0.85,
+      "invalid_rate": 0.0,
+      "coverage": 1.0,
+      "n": 100,
+      "n_valid": 100,
+      "n_invalid": 0
+    },
+    "club_qa": {
+      "exact_match_approx": 0.87,
+      "token_f1": 0.7758,
+      "n": 100
+    },
+    "casum": {
+      "rouge1": 0.5158,
+      "rouge2": 0.3255,
+      "rougeL": 0.4546,
+      "n": 100
+    },
+    "flores": {
+      "catalan_bench_flores_en-ca": {
+        "name": "catalan_bench_flores_en-ca",
+        "alias": "catalan_bench_flores_en-ca",
+        "sample_len": 100,
+        "n": 100,
+        "comet": 0.8816211158037186
+      },
+      "catalan_bench_flores_ca-en": {
+        "name": "catalan_bench_flores_ca-en",
+        "alias": "catalan_bench_flores_ca-en",
+        "sample_len": 100,
+        "n": 100,
+        "comet": 0.8962138789892197
+      },
+      "catalan_bench_flores_es-ca": {
+        "name": "catalan_bench_flores_es-ca",
+        "alias": "catalan_bench_flores_es-ca",
+        "sample_len": 100,
+        "n": 100,
+        "comet": 0.8522221598029137
+      },
+      "catalan_bench_flores_ca-es": {
+        "name": "catalan_bench_flores_ca-es",
+        "alias": "catalan_bench_flores_ca-es",
+        "sample_len": 100,
+        "n": 100,
+        "comet": 0.8625449115037918
+      }
+    },
+    "ifeval": {
+      "name": "ifeval_ca",
+      "alias": "ifeval_ca",
+      "sample_len": 100,
+      "prompt_level_strict_acc,none": 0.72,
+      "prompt_level_strict_acc_stderr,none": 0.04512608598542127,
+      "inst_level_strict_acc,none": 0.8098159509202454,
+      "inst_level_strict_acc_stderr,none": "N/A",
+      "prompt_level_loose_acc,none": 0.76,
+      "prompt_level_loose_acc_stderr,none": 0.04292346959909284,
+      "inst_level_loose_acc,none": 0.8343558282208589,
+      "inst_level_loose_acc_stderr,none": "N/A",
+      "n": 100,
+      "n_errors": 0,
+      "error_rate": 0.0
+    },
+    "catalan_drift": {
+      "name": "catalan_drift",
+      "alias": "Catalan Drift",
+      "sample_len": 40,
+      "drift_pass,none": 0.87,
+      "drift_pass_stderr,none": 0.0337997668989631,
+      "language_fail,none": 0.13,
+      "language_fail_stderr,none": 0.0337997668989631,
+      "api_or_empty_fail,none": 0.0,
+      "api_or_empty_fail_stderr,none": 0.0,
+      "catalan_token_ratio,none": 0.9474052655607974,
+      "catalan_token_ratio_stderr,none": "N/A",
+      "monolingual_pass,none": 1.0,
+      "monolingual_pass_stderr,none": 0.0,
+      "crosslingual_basic_pass,none": 0.675,
+      "crosslingual_basic_pass_stderr,none": 0.07499999999999998,
+      "n": 100,
+      "n_errors": 0,
+      "error_rate": 0.0
+    }
+  }
+}

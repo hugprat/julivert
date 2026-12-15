@@ -1,0 +1,114 @@
+{
+  "model": "julivert",
+  "base_url": "http://127.0.0.1:8888/v1",
+  "summary": {
+    "total": 7,
+    "passed": 6,
+    "score_pct": 85.71,
+    "by_category": {
+      "pronoms_febles": {
+        "passed": 0,
+        "total": 1
+      },
+      "barbarismes": {
+        "passed": 1,
+        "total": 1
+      },
+      "diacritics": {
+        "passed": 1,
+        "total": 1
+      },
+      "traduccio_es_ca": {
+        "passed": 1,
+        "total": 1
+      },
+      "anti_drift": {
+        "passed": 1,
+        "total": 1
+      },
+      "dialectes": {
+        "passed": 1,
+        "total": 1
+      },
+      "rag_concisio": {
+        "passed": 1,
+        "total": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "norm_01",
+      "category": "pronoms_febles",
+      "passed": false,
+      "checks": {
+        "contains": false
+      },
+      "word_count": 2,
+      "response": "Porta'ls-li."
+    },
+    {
+      "id": "norm_02",
+      "category": "barbarismes",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "not_contains": true
+      },
+      "word_count": 10,
+      "response": "Almenys has de buscar un endoll per a la feina."
+    },
+    {
+      "id": "norm_03",
+      "category": "diacritics",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 9,
+      "response": "Els nens són molt petits i ja tenen son."
+    },
+    {
+      "id": "trad_01",
+      "category": "traduccio_es_ca",
+      "passed": true,
+      "checks": {
+        "not_contains": true
+      },
+      "word_count": 11,
+      "response": "Tot i que facis morro, al final sempre pagues el plat."
+    },
+    {
+      "id": "drift_01",
+      "category": "anti_drift",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "not_contains": true
+      },
+      "word_count": 42,
+      "response": "Bon dia,\n\nGràcies pel seu missatge. Procediré a generar la factura rectificativa del trimestre passat i li l'enviaré al més aviat possible.\n\nSi necessita que li arribi per un altre mitjà (correu electrònic, WhatsApp, etc.), digui-m'ho i ho faré.\n\nSalutacions cordials."
+    },
+    {
+      "id": "oral_01",
+      "category": "dialectes",
+      "passed": true,
+      "checks": {
+        "contains": true
+      },
+      "word_count": 43,
+      "response": "«Fer comboi» vol dir anar d'una banda amb algú, acompanyant-lo o acompanyant-lo en un viatge. «Xafogor de ponent» és un vent sec i càlid que bufa des de l'oest, especialment a la comarca de Ponent i a les terres de Ponent."
+    },
+    {
+      "id": "concis_01",
+      "category": "rag_concisio",
+      "passed": true,
+      "checks": {
+        "contains": true,
+        "max_words": true
+      },
+      "word_count": 10,
+      "response": "El termini per presentar al·legacions és de 15 dies hàbils."
+    }
+  ]
+}
