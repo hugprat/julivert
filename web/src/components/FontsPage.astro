@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sourceSections } from '../data/sources';
+import { t, type Locale } from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isCa = lang === 'ca';
+
+const meta = {
+  title: {
+    en: 'Sources, Credits & Attributions · Julivert',
+    ca: 'Fonts, crèdits i atribucions · Julivert',
+  },
+  description: {
+    en: 'Complete inventory of all sources, datasets, base models, benchmarks, methodologies, and authors used in the Julivert project.',
+    ca: 'Inventari complet de totes les fonts, datasets, models base, benchmarks, metodologies i autors utilitzats al projecte Julivert.',
+  },
+};
+---
+
+<BaseLayout title={t(meta.title, lang)} description={t(meta.description, lang)} lang={lang}>
+  <section class="hero">
+    <span class="eyebrow">
+      {isCa ? 'Transparència i atribució' : 'Transparency & attribution'}
+    </span>
+    <h1>{isCa ? 'Fonts, crèdits i atribucions' : 'Sources, credits & attributions'}</h1>
+    <p class="lead">
+      {isCa ? (
+        <>
+          El projecte <strong>Julivert</strong> construeix sobre la feina oberta de moltes persones, equips de
+          recerca i comunitats. Aquí citem tots els models base, datasets, benchmarks, metodologies i eines
+          utilitzades, ordenats per funció, amb enllaç directe a la font original.
+        </>
+      ) : (
+        <>
+          The <strong>Julivert</strong> project builds on the open work of many individuals, research teams,
+          and communities. Here we cite all base models, datasets, benchmarks, methodologies, and tools used,
+          organized by role with direct links to each original source.
+        </>
+      )}
+    </p>
+    <nav class="toc" aria-label={isCa ? 'Índex de seccions' : 'Section index'}>
+      {sourceSections.map((sec) => (
+        <a href={`#${sec.id}`}>{t(sec.title, lang)}</a>
+      ))}
+    </nav>
+  </section>
+
+  {sourceSections.map((sec) => (
+    <section id={sec.id}>
+      <h2>{t(sec.title, lang)}</h2>
+      <div class="source-list">
+        {sec.items.map((item) => (
+          <article class="source-item">
+            <div class="source-head">
+              <span class="source-title">{t(item.name, lang)}</span>
+              <span class="source-meta">
+                {t(item.authors, lang)}
+                {item.license ? ` · ${isCa ? 'Llicència' : 'License'} ${t(item.license, lang)}` : ''}
+              </span>
+            </div>
+            <p class="source-desc">{t(item.description, lang)}</p>
+            {item.links.length > 0 && (
+              <div class="source-links">
+                {item.links.map((link) => (
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    {t(link.label, lang)} ↗
+                  </a>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <div class="callout">
+    <p>
+      {isCa ? (
+        <>
+          <strong>Falta alguna font o referent català?</strong> Si coneixeu algun corpus, benchmark, gramàtica
+          oberta o autor que hauríem d'incloure o citar explícitament, digueu-nos-ho i l'afegirem de seguida.
+        </>
+      ) : (
+        <>
+          <strong>Missing a Catalan source or reference?</strong> If you know of any open corpus, benchmark,
+          grammar, or author we should explicitly include or cite, please let us know and we will add it right away.
+        </>
+      )}
+    </p>
+  </div>
+</BaseLayout>

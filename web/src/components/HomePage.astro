@@ -1,0 +1,267 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LINKS, fmtDec, fmtInt, localizePath, t, type Locale } from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isCa = lang === 'ca';
+
+const meta = {
+  title: {
+    en: 'Julivert · Open Catalan Language Models',
+    ca: 'Julivert · Models oberts en català',
+  },
+  description: {
+    en: 'Julivert is an open-source family of Catalan language models (IEC/AVL standard and regional varieties), trained with strict decontamination, curated corpora, and transparent evaluation.',
+    ca: 'Julivert és una família de models de llenguatge oberts especialitzats en català (estàndard IEC/AVL i variants dialectals), entrenats amb descontaminació estricta, corpus curats i avaluació transparent.',
+  },
+};
+---
+
+<BaseLayout title={t(meta.title, lang)} description={t(meta.description, lang)} lang={lang}>
+  <section class="hero">
+    <span class="eyebrow">Julivert v1 · {isCa ? 'Text' : 'Text'} · Apache 2.0</span>
+    <h1>
+      {isCa
+        ? 'Julivert: models oberts de llenguatge en català'
+        : 'Julivert: open Catalan language models'}
+    </h1>
+    <p class="lead">
+      {isCa ? (
+        <>
+          <strong>Julivert</strong> és una família de models de llenguatge oberts especialitzats en{' '}
+          <strong>català</strong> (estàndard IEC/AVL per defecte i valencià, balear, alguerès i lectura de
+          català antic sota petició), construïts amb descontaminació estricta, dades curades, receptes
+          reproduïbles i publicació de resultats crus.
+        </>
+      ) : (
+        <>
+          <strong>Julivert</strong> is an open-source family of language models specialized in{' '}
+          <strong>Catalan</strong> (IEC/AVL normative standard by default, plus Valencian, Balearic,
+          Algherese, and Old Catalan reading comprehension on request), built with strict decontamination,
+          curated data, reproducible recipes, and raw evaluation logs.
+        </>
+      )}
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href={LINKS.githubProject} target="_blank" rel="noopener noreferrer">
+        GitHub · hugprat/julivert ↗
+      </a>
+      <a class="btn btn-primary" href={LINKS.hfModel} target="_blank" rel="noopener noreferrer">
+        {isCa
+          ? 'Hugging Face · julivert-35b-a3b (Pesos i fitxa) ↗'
+          : 'Hugging Face · julivert-35b-a3b (Weights & Card) ↗'}
+      </a>
+      <a class="btn btn-outline-accent" href={LINKS.hfOrg} target="_blank" rel="noopener noreferrer">
+        {isCa ? 'Hugging Face · Cyberdinu (Projecte) ↗' : 'Hugging Face · Cyberdinu (Project Org) ↗'}
+      </a>
+      <a class="btn btn-outline-accent" href={LINKS.githubProfile} target="_blank" rel="noopener noreferrer">
+        {isCa ? 'GitHub · @hugprat (Eines IA locals) ↗' : 'GitHub · @hugprat (Local AI Tools) ↗'}
+      </a>
+    </div>
+
+    <div class="actions actions-secondary">
+      <a class="btn" href={localizePath('/benchmarks/', lang)}>
+        {isCa ? 'Veure benchmarks i mètriques' : 'View benchmarks & metrics'}
+      </a>
+      <a class="btn" href={localizePath('/datasets/', lang)}>
+        {isCa ? 'Explorar datasets (sft_v3)' : 'Explore datasets (sft_v3)'}
+      </a>
+      <a class="btn" href={localizePath('/fonts/', lang)}>
+        {isCa ? 'Fonts i crèdits' : 'Sources & credits'}
+      </a>
+    </div>
+  </section>
+
+  <div class="callout">
+    <p>
+      {isCa ? (
+        <>
+          <strong>Publicació v1 (text):</strong> versió <strong>v1</strong> tancada sobre el model
+          definitiu <code>julivert-35b-a3b</code> (<code>v3-ck659</code>, <strong>CLAM {fmtDec(64.71, 2, lang)}</strong>), amb tota
+          la bateria externa auditada (CLAM, CatalanBench, <code>eval250</code>, <code>banc-oralitat</code> i{' '}
+          <code>coca-is-not-cocaine</code>). Codi obert a{' '}
+          <a href={LINKS.githubProject} target="_blank" rel="noopener noreferrer">GitHub (<code>hugprat/julivert</code>)</a>,
+          pesos i fitxes a{' '}
+          <a href={LINKS.hfModel} target="_blank" rel="noopener noreferrer">Hugging Face (<code>Cyberdinu/julivert-35b-a3b</code>)</a>,
+          corpus extractiu a{' '}
+          <a href={LINKS.hfCurated} target="_blank" rel="noopener noreferrer"><code>Cyberdinu/julivert-curated-ca</code></a>,
+          suite d’avaluació a{' '}
+          <a href={LINKS.hfEval} target="_blank" rel="noopener noreferrer"><code>Cyberdinu/julivert-eval-ca</code></a>{' '}
+          i més eines locals d’IA a{' '}
+          <a href={LINKS.githubProfile} target="_blank" rel="noopener noreferrer"><code>github.com/hugprat</code></a>.
+        </>
+      ) : (
+        <>
+          <strong>Release v1 (text):</strong> finalized <strong>v1</strong> build on{' '}
+          <code>julivert-35b-a3b</code> (<code>v3-ck659</code>, <strong>CLAM {fmtDec(64.71, 2, lang)}</strong>), with
+          the full audited external suite (CLAM, CatalanBench, <code>eval250</code>, <code>banc-oralitat</code>, and{' '}
+          <code>coca-is-not-cocaine</code>). Open-source code on{' '}
+          <a href={LINKS.githubProject} target="_blank" rel="noopener noreferrer">GitHub (<code>hugprat/julivert</code>)</a>,
+          model weights &amp; cards on{' '}
+          <a href={LINKS.hfModel} target="_blank" rel="noopener noreferrer">Hugging Face (<code>Cyberdinu/julivert-35b-a3b</code>)</a>,
+          extractive corpus at{' '}
+          <a href={LINKS.hfCurated} target="_blank" rel="noopener noreferrer"><code>Cyberdinu/julivert-curated-ca</code></a>,
+          eval suite at{' '}
+          <a href={LINKS.hfEval} target="_blank" rel="noopener noreferrer"><code>Cyberdinu/julivert-eval-ca</code></a>,
+          and more local AI tools at{' '}
+          <a href={LINKS.githubProfile} target="_blank" rel="noopener noreferrer"><code>github.com/hugprat</code></a>.
+        </>
+      )}
+    </p>
+  </div>
+
+  <section>
+    <h2>{isCa ? 'La família de models Julivert' : 'The Julivert model family'}</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="tag tag-active">
+          {isCa ? 'Actiu · Model principal v1' : 'Active · Flagship v1 model'}
+        </span>
+        <h3><code>julivert-35b-a3b</code></h3>
+        <p>
+          {isCa ? (
+            <>
+              Mixture-of-Experts basat en <code>Qwen/Qwen4-35B-A3B</code> (~3,8B actius / 35B MoE + 20,5B PLE,
+              Apache 2.0). Entrenat amb <code>sft_v3</code> ({fmtInt(35676, lang)} exemples quirúrgics descontaminats):{' '}
+              <strong>CLAM {fmtDec(64.71, 2, lang)}</strong> (+{fmtDec(4.13, 2, lang)} pts vs. base),{' '}
+              <strong>CatCoLA MCC {fmtDec(0.5253, 4, lang)}</strong> i{' '}
+              <strong>eval250 {fmtDec(90.0, 1, lang)}% exacte</strong>.
+            </>
+          ) : (
+            <>
+              Mixture-of-Experts based on <code>Qwen/Qwen4-35B-A3B</code> (~3.8B active / 35B MoE + 20.5B PLE,
+              Apache 2.0). Trained on <code>sft_v3</code> ({fmtInt(35676, lang)} decontaminated surgical examples):{' '}
+              <strong>CLAM {fmtDec(64.71, 2, lang)}</strong> (+{fmtDec(4.13, 2, lang)} pts vs. base),{' '}
+              <strong>CatCoLA MCC {fmtDec(0.5253, 4, lang)}</strong>, and{' '}
+              <strong>eval250 {fmtDec(90.0, 1, lang)}% exact match</strong>.
+            </>
+          )}
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">{isCa ? 'Fase 2 · En preparació' : 'Phase 2 · In preparation'}</span>
+        <h3><code>julivert-veu</code></h3>
+        <p>
+          {isCa
+            ? 'Rama d’àudio multi-maquinari (STT, TTS i G2P per a català contemporani i català antic), reservada per a la Fase 2 del projecte un cop tancada la v1 de text.'
+            : 'Multi-hardware audio branch (STT, TTS, and G2P for contemporary and Old Catalan), scheduled for Phase 2 following the v1 text release.'}
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">{isCa ? 'Fase 2 · Planificat' : 'Phase 2 · Planned'}</span>
+        <h3><code>julivert-27b</code></h3>
+        <p>
+          {isCa ? (
+            <>
+              Futur model dens de 27B paràmetres previst sobre <code>Qwen4-27B</code> quan estigui disponible
+              la seva arquitectura base oberta.
+            </>
+          ) : (
+            <>
+              Upcoming 27B dense model planned on top of <code>Qwen4-27B</code> once its open base architecture
+              becomes available.
+            </>
+          )}
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">{isCa ? 'Fase 2 · Planificat' : 'Phase 2 · Planned'}</span>
+        <h3>
+          {isCa ? (
+            <><code>julivert-gran</code> i <code>mini</code></>
+          ) : (
+            <><code>julivert-gran</code> &amp; <code>mini</code></>
+          )}
+        </h3>
+        <p>
+          {isCa
+            ? 'Escales superiors per a raonament complex i variants compactes optimitzades per a execució local en portàtils i dispositius amb recursos limitats.'
+            : 'Larger scales for complex reasoning alongside compact variants optimized for local execution on laptops and resource-constrained devices.'}
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>{isCa ? 'Com ho construïm (resum del procés)' : 'How we build it (pipeline overview)'}</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">{isCa ? 'Fase 0' : 'Phase 0'}</span>
+        <h3>{isCa ? 'Línia base i avaluació' : 'Baseline & evaluation'}</h3>
+        <p>
+          {isCa ? (
+            <>
+              Mesura prèvia del model base sense tocar pesos amb CLAM (Softcatalà), CatalanBench,{' '}
+              <code>eval250</code>, <code>banc-oralitat</code> i bateria pròpia de 155 casos.
+            </>
+          ) : (
+            <>
+              Untouched base-model measurement across CLAM (Softcatalà), CatalanBench,{' '}
+              <code>eval250</code>, <code>banc-oralitat</code>, and our 155-case custom suite.
+            </>
+          )}
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">{isCa ? 'Fase 1' : 'Phase 1'}</span>
+        <h3>{isCa ? 'Curació i descontaminació' : 'Curation & decontamination'}</h3>
+        <p>
+          {isCa
+            ? `Índex de 13-grames i coincidència exacta sobre 23 splits d’avaluació (${fmtDec(3.52, 2, lang)}M 13-grames). ${fmtInt(37631, lang)} registres extractius curats (CC BY-SA 4.0) i neteja de ${fmtInt(1512, lang)} exemples contaminats.`
+            : `13-gram and exact-match index across 23 evaluation splits (${fmtDec(3.52, 2, lang)}M 13-grams). ${fmtInt(37631, lang)} curated extractive records (CC BY-SA 4.0) and ${fmtInt(1512, lang)} contaminated examples removed.`}
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">{isCa ? 'Fase 2' : 'Phase 2'}</span>
+        <h3>
+          {isCa ? (
+            <>Entrenament quirúrgic (<code>sft_v3</code>)</>
+          ) : (
+            <>Surgical training (<code>sft_v3</code>)</>
+          )}
+        </h3>
+        <p>
+          {isCa ? (
+            <>
+              LoRA (r=32, alpha=64, <code>lr=5e-6</code>) sobre {fmtInt(35676, lang)} exemples rics (p50 = 122 tokens,
+              {fmtDec(53.84, 2, lang)}% replay general, pèrdua només en tokens d’assistent) amb validació per checkpoint.
+            </>
+          ) : (
+            <>
+              LoRA (r=32, alpha=64, <code>lr=5e-6</code>) on {fmtInt(35676, lang)} rich examples (p50 = 122 tokens,
+              {fmtDec(53.84, 2, lang)}% general replay, assistant-only loss) with per-checkpoint validation.
+            </>
+          )}
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">{isCa ? 'Fases 3–4' : 'Phases 3–4'}</span>
+        <h3>{isCa ? 'Inferència FP8 i publicació' : 'FP8 inference & release'}</h3>
+        <p>
+          {isCa ? (
+            <>
+              Merge a BF16 + adaptador LoRA + recepta reproduïble FP8 on-the-fly amb MTP i Engram{' '}
+              <code>disk_offload</code> a vLLM, amb publicació oberta de pesos, scripts i JSONs crus.
+            </>
+          ) : (
+            <>
+              BF16 merge + LoRA adapter + reproducible FP8 on-the-fly recipe with MTP and Engram{' '}
+              <code>disk_offload</code> in vLLM, with open release of weights, scripts, and raw JSON logs.
+            </>
+          )}
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  curatedDatasets,
+  decontaminationStats,
+  excludedFromSftV3,
+  sftV3Blocks,
+  sftV3Summary,
+} from '../data/datasets';
+import { LINKS, fmtDec, fmtInt, t, type Locale } from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isCa = lang === 'ca';
+
+const meta = {
+  title: {
+    en: 'Datasets & Decontamination · Julivert',
+    ca: 'Datasets i descontaminació · Julivert',
+  },
+  description: {
+    en: 'Audited composition of sft_v3 (35,676 examples), curated extractive corpora (CC BY-SA 4.0), decontamination index, and Julivert licensing policy.',
+    ca: 'Composició auditada del conjunt sft_v3 (35.676 exemples), corpus extractius curats (CC BY-SA 4.0), índex de descontaminació i política de llicències de Julivert.',
+  },
+};
+---
+
+<BaseLayout title={t(meta.title, lang)} description={t(meta.description, lang)} lang={lang}>
+  <section class="hero">
+    <span class="eyebrow">
+      {isCa ? 'Dades auditables · sft_v3' : 'Auditable data · sft_v3'}
+    </span>
+    <h1>{isCa ? 'Datasets i descontaminació' : 'Datasets & decontamination'}</h1>
+    <p class="lead">
+      {isCa ? (
+        <>
+          El model <code>julivert-35b-a3b</code> (<code>v3-ck659</code>) s'ha entrenat amb el conjunt quirúrgic{' '}
+          <strong><code>sft_v3</code></strong>: <strong>{fmtInt(sftV3Summary.totalKept, lang)} exemples</strong> nets
+          (empaquetats en {fmtInt(sftV3Summary.packedSequences, lang)} seqüències i {fmtDec(sftV3Summary.assistantTokensM, 2, lang)}M tokens{' '}
+          <code>assistant-only</code>), filtrats a partir de {fmtInt(sftV3Summary.totalRaw, lang)} registres bruts.
+        </>
+      ) : (
+        <>
+          The model <code>julivert-35b-a3b</code> (<code>v3-ck659</code>) was trained on the surgical{' '}
+          <strong><code>sft_v3</code></strong> mix: <strong>{fmtInt(sftV3Summary.totalKept, lang)} clean examples</strong>{' '}
+          (packed into {fmtInt(sftV3Summary.packedSequences, lang)} sequences and {fmtDec(sftV3Summary.assistantTokensM, 2, lang)}M{' '}
+          <code>assistant-only</code> tokens), filtered from {fmtInt(sftV3Summary.totalRaw, lang)} raw records.
+        </>
+      )}
+    </p>
+  </section>
+
+  <section>
+    <h2>
+      {isCa ? (
+        <>Resum quantitatiu de <code>sft_v3</code></>
+      ) : (
+        <>Quantitative summary of <code>sft_v3</code></>
+      )}
+    </h2>
+    <div class="grid">
+      <article class="card">
+        <span class="tag tag-active">{isCa ? 'Volum net' : 'Net volume'}</span>
+        <h3>
+          {fmtInt(sftV3Summary.totalKept, lang)} {isCa ? 'exemples' : 'examples'}
+        </h3>
+        <p>
+          {isCa ? (
+            <>
+              Longitud <code>p10 / p50 / p90</code>: <strong>{sftV3Summary.p10} / {sftV3Summary.p50} / {sftV3Summary.p90}</strong> tokens.
+              Elimina el farciment telegràfic que causava oblit lèxic.
+            </>
+          ) : (
+            <>
+              Length <code>p10 / p50 / p90</code>: <strong>{sftV3Summary.p10} / {sftV3Summary.p50} / {sftV3Summary.p90}</strong> tokens.
+              Removes telegraphic filler that caused lexical forgetting.
+            </>
+          )}
+        </p>
+      </article>
+      <article class="card">
+        <span class="tag tag-active">{isCa ? 'Replay general' : 'General replay'}</span>
+        <h3>
+          {fmtDec(sftV3Summary.replayPct, 2, lang)}% ({fmtInt(sftV3Summary.replayCount, lang)})
+        </h3>
+        <p>
+          {isCa ? (
+            <>
+              Inclou <code>alia_sft</code>, <code>MentorCA</code>, <code>oasst1_ca</code> i <code>arete_alignment</code>{' '}
+              per preservar raonament general, seguiment d'instruccions i conversa natural.
+            </>
+          ) : (
+            <>
+              Includes <code>alia_sft</code>, <code>MentorCA</code>, <code>oasst1_ca</code>, and <code>arete_alignment</code>{' '}
+              to preserve general reasoning, instruction following, and natural conversation.
+            </>
+          )}
+        </p>
+      </article>
+      <article class="card">
+        <span class="tag tag-active">{isCa ? 'Descontaminació' : 'Decontamination'}</span>
+        <h3>
+          −{fmtInt(sftV3Summary.contamDropped, lang)} {isCa ? 'contaminats' : 'contaminated'}
+        </h3>
+        <p>
+          {isCa
+            ? `Filtrats contra ${decontaminationStats.splitsCount} splits d'avaluació (${fmtInt(decontaminationStats.ngrams13, lang)} 13-grames únics), més ${fmtInt(sftV3Summary.dedupDropped, lang)} duplicats i ${fmtInt(sftV3Summary.alienIdDropped, lang)} respostes amb identitat aliena.`
+            : `Filtered against ${decontaminationStats.splitsCount} evaluation splits (${fmtInt(decontaminationStats.ngrams13, lang)} unique 13-grams), plus ${fmtInt(sftV3Summary.dedupDropped, lang)} duplicates and ${fmtInt(sftV3Summary.alienIdDropped, lang)} alien-identity responses.`}
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>
+      {isCa ? (
+        <>Desglossament per font de <code>sft_v3</code></>
+      ) : (
+        <>Source breakdown of <code>sft_v3</code></>
+      )}
+    </h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>{isCa ? 'Font' : 'Source'}</th>
+            <th>{isCa ? 'Bloc' : 'Category'}</th>
+            <th class="num">{isCa ? 'Brut' : 'Raw'}</th>
+            <th class="num">{isCa ? 'Retingut' : 'Kept'}</th>
+            <th class="num">{isCa ? 'Contam.' : 'Contam.'}</th>
+            <th class="num">p50 tok</th>
+            <th>{isCa ? 'Llicència / Hugging Face' : 'License / Hugging Face'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sftV3Blocks.map((row) => (
+            <tr>
+              <td><code>{row.source}</code></td>
+              <td>{t(row.category, lang)}</td>
+              <td class="num">{fmtInt(row.raw, lang)}</td>
+              <td class="num"><strong>{fmtInt(row.kept, lang)}</strong></td>
+              <td class="num">{row.contamDropped > 0 ? `−${fmtInt(row.contamDropped, lang)}` : '0'}</td>
+              <td class="num">{row.p50Tokens}</td>
+              <td>{t(row.license, lang)} · {t(row.redistributableHf, lang)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>
+      {isCa
+        ? 'Corpus propis curats (100% extractius · CC BY-SA 4.0)'
+        : 'Curated extractive corpora (100% extractive · CC BY-SA 4.0)'}
+    </h2>
+    <p class="lead">
+      {isCa ? (
+        <>
+          Extraccions deterministes sense generació sintètica sobre fonts obertes i històriques, publicades a Hugging Face
+          sota llicència <strong>CC BY-SA 4.0</strong> (
+          <a href={LINKS.hfCurated} target="_blank" rel="noopener noreferrer">
+            <code>Cyberdinu/julivert-curated-ca</code>
+          </a>
+          ).
+        </>
+      ) : (
+        <>
+          Deterministic extractions with zero synthetic generation from open and historical sources, published on Hugging Face
+          under <strong>CC BY-SA 4.0</strong> (
+          <a href={LINKS.hfCurated} target="_blank" rel="noopener noreferrer">
+            <code>Cyberdinu/julivert-curated-ca</code>
+          </a>
+          ).
+        </>
+      )}
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>{isCa ? 'Subconjunt' : 'Subset'}</th>
+            <th class="num">{isCa ? 'Registres' : 'Records'}</th>
+            <th>{isCa ? 'Composició verificada' : 'Verified composition'}</th>
+            <th>{isCa ? 'Llicència' : 'License'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {curatedDatasets.map((item) => (
+            <tr>
+              <td><code>{item.name}</code></td>
+              <td class="num"><strong>{fmtInt(item.rows, lang)}</strong></td>
+              <td>{t(item.composition, lang)}</td>
+              <td>{t(item.license, lang)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>
+      {isCa
+        ? `Descontaminació auditable (${decontaminationStats.splitsCount} splits)`
+        : `Auditable decontamination (${decontaminationStats.splitsCount} splits)`}
+    </h2>
+    <div class="callout">
+      <p>
+        {isCa ? (
+          <>
+            L'índex de descontaminació indexa <strong>{fmtInt(decontaminationStats.recordsIndexed, lang)} registres</strong>{' '}
+            ({fmtInt(decontaminationStats.segmentsIndexed, lang)} segments de text,{' '}
+            <strong>{fmtInt(decontaminationStats.ngrams13, lang)} 13-grames</strong>{' '}
+            i {fmtInt(decontaminationStats.exactHashes, lang)} hashes exactes) de CLAM, CatalanBench, CatCoLA (validació i test),
+            FLORES, Mantinc, <code>eval250</code>, <code>banc-oralitat</code>, <code>coca-is-not-cocaine</code> i la suite
+            pròpia. En construir <code>sft_v3</code> es van eliminar <strong>{fmtInt(decontaminationStats.droppedTotal, lang)}</strong>{' '}
+            exemples solapats (885 d'<code>alia_sft</code>, 391 de <code>parallel_es_ca</code>, 235 d'<code>instrucat</code> i 1 de <code>mentor_ca</code>).
+          </>
+        ) : (
+          <>
+            The decontamination index covers <strong>{fmtInt(decontaminationStats.recordsIndexed, lang)} records</strong>{' '}
+            ({fmtInt(decontaminationStats.segmentsIndexed, lang)} text segments,{' '}
+            <strong>{fmtInt(decontaminationStats.ngrams13, lang)} 13-grams</strong>,{' '}
+            and {fmtInt(decontaminationStats.exactHashes, lang)} exact hashes) across CLAM, CatalanBench, CatCoLA (validation and test),
+            FLORES, Mantinc, <code>eval250</code>, <code>banc-oralitat</code>, <code>coca-is-not-cocaine</code>, and our custom suite.
+            When building <code>sft_v3</code>, <strong>{fmtInt(decontaminationStats.droppedTotal, lang)}</strong> overlapping examples
+            were removed (885 from <code>alia_sft</code>, 391 from <code>parallel_es_ca</code>, 235 from <code>instrucat</code>, and 1 from <code>mentor_ca</code>).
+          </>
+        )}
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>{isCa ? 'Fonts excloses o descartades' : 'Excluded or discarded sources'}</h2>
+    <div class="source-list">
+      {excludedFromSftV3.map((ex) => (
+        <article class="source-item">
+          <div class="source-head">
+            <span class="source-title"><code>{ex.source}</code></span>
+          </div>
+          <p class="source-desc">{t(ex.reason, lang)}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div class="callout">
+    <p>
+      {isCa ? (
+        <>
+          <strong>Política de llicències a Hugging Face:</strong> els lots sintètics interns generats amb models no
+          redistribuïbles queden exclosos dels repositoris de dades a Hugging Face. Només es distribueixen dades
+          extractives CC BY-SA 4.0 (
+          <a href={LINKS.hfCurated} target="_blank" rel="noopener noreferrer"><code>Cyberdinu/julivert-curated-ca</code></a>
+          ) i la suite pròpia d'avaluació CC BY 4.0 (
+          <a href={LINKS.hfEval} target="_blank" rel="noopener noreferrer"><code>Cyberdinu/julivert-eval-ca</code></a>
+          ).
+        </>
+      ) : (
+        <>
+          <strong>Hugging Face licensing policy:</strong> internal synthetic batches generated with non-redistributable
+          models are excluded from Hugging Face dataset repositories. Only extractive CC BY-SA 4.0 corpora (
+          <a href={LINKS.hfCurated} target="_blank" rel="noopener noreferrer"><code>Cyberdinu/julivert-curated-ca</code></a>
+          ) and the CC BY 4.0 custom evaluation suite (
+          <a href={LINKS.hfEval} target="_blank" rel="noopener noreferrer"><code>Cyberdinu/julivert-eval-ca</code></a>
+          ) are distributed.
+        </>
+      )}
+    </p>
+  </div>
+</BaseLayout>

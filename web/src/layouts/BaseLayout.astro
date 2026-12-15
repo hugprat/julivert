@@ -2,38 +2,82 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/source-serif-4';
 import '../styles/global.css';
+import {
+  LINKS,
+  layoutCopy,
+  localizePath,
+  normalizeBaseSlug,
+  switchLocalePath,
+  t,
+  type Locale,
+} from '../data/i18n';
 
 interface Props {
   title: string;
   description: string;
+  lang?: Locale;
 }
 
-const { title, description } = Astro.props;
+const { title, description, lang = 'en' } = Astro.props;
 const pathname = Astro.url.pathname;
+const isNotFound = pathname.includes('404');
+const activeSlug = isNotFound ? null : normalizeBaseSlug(pathname);
+
+const enHref = switchLocalePath(pathname, 'en');
+const caHref = switchLocalePath(pathname, 'ca');
+const canonicalPath = isNotFound ? '/404.html' : localizePath(activeSlug ?? '/', lang);
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://julivert.file.cat';
 ---
 
 <!doctype html>
-<html lang="ca">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {!isNotFound && <link rel="canonical" href={`${siteOrigin}${canonicalPath}`} />}
+    {!isNotFound && <link rel="alternate" hreflang="en" href={`${siteOrigin}${enHref}`} />}
+    {!isNotFound && <link rel="alternate" hreflang="ca" href={`${siteOrigin}${caHref}`} />}
+    {!isNotFound && <link rel="alternate" hreflang="x-default" href={`${siteOrigin}${enHref}`} />}
   </head>
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/">
+        <a class="brand" href={localizePath('/', lang)}>
           <span class="brand-mark" aria-hidden="true">J</span>
           <span>Julivert</span>
-          <span class="brand-sub">· Models oberts en català</span>
+          <span class="brand-sub">{t(layoutCopy.brandSub, lang)}</span>
         </a>
-        <nav class="nav" aria-label="Navegació principal">
-          <a href="/" aria-current={pathname === '/' ? 'page' : undefined}>Inici</a>
-          <a href="/datasets/" aria-current={pathname.startsWith('/datasets') ? 'page' : undefined}>Datasets</a>
-          <a href="/benchmarks/" aria-current={pathname.startsWith('/benchmarks') ? 'page' : undefined}>Benchmarks</a>
-          <a href="/fonts/" aria-current={pathname.startsWith('/fonts') ? 'page' : undefined}>Fonts i crèdits</a>
-        </nav>
+        <div class="header-right">
+          <nav class="nav" aria-label={t(layoutCopy.navLabel, lang)}>
+            <a href={localizePath('/', lang)} aria-current={activeSlug === '/' ? 'page' : undefined}>
+              {t(layoutCopy.nav.home, lang)}
+            </a>
+            <a href={localizePath('/datasets/', lang)} aria-current={activeSlug === '/datasets/' ? 'page' : undefined}>
+              {t(layoutCopy.nav.datasets, lang)}
+            </a>
+            <a href={localizePath('/benchmarks/', lang)} aria-current={activeSlug === '/benchmarks/' ? 'page' : undefined}>
+              {t(layoutCopy.nav.benchmarks, lang)}
+            </a>
+            <a href={localizePath('/fonts/', lang)} aria-current={activeSlug === '/fonts/' ? 'page' : undefined}>
+              {t(layoutCopy.nav.fonts, lang)}
+            </a>
+          </nav>
+          <div class="repo-links">
+            <a class="repo-pill" href={LINKS.githubProject} target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+            <a class="repo-pill" href={LINKS.hfOrg} target="_blank" rel="noopener noreferrer">
+              Hugging Face ↗
+            </a>
+          </div>
+          <div class="lang-switch" role="navigation" aria-label={t(layoutCopy.langSwitcherLabel, lang)}>
+            <a href={enHref} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+            <span class="lang-sep" aria-hidden="true">|</span>
+            <a href={caHref} hreflang="ca" aria-current={lang === 'ca' ? 'true' : undefined}>CA</a>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -45,8 +89,13 @@ const pathname = Astro.url.pathname;
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>Julivert — Models de llenguatge oberts en català (Apache 2.0)</span>
-        <span>Versió v1 (text) · <a href="https://github.com/hugprat/julivert" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+        <span>{t(layoutCopy.footerLeft, lang)}</span>
+        <span>
+          {t(layoutCopy.footerVersion, lang)} ·{' '}
+          <a href={LINKS.githubProject} target="_blank" rel="noopener noreferrer">GitHub</a> ·{' '}
+          <a href={LINKS.hfModel} target="_blank" rel="noopener noreferrer">Hugging Face</a> ·{' '}
+          <a href={LINKS.githubProfile} target="_blank" rel="noopener noreferrer">{t(layoutCopy.footerToolsLabel, lang)}</a>
+        </span>
       </div>
     </footer>
   </body>

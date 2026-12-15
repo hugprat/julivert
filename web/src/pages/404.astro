@@ -1,18 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { layoutCopy, t } from '../data/i18n';
 ---
 
 <BaseLayout
-  title="Pàgina no trobada · Julivert"
-  description="No hem trobat la pàgina sol·licitada a Julivert."
+  title={t(layoutCopy.notFound.title, 'en')}
+  description={t(layoutCopy.notFound.description, 'en')}
+  lang="en"
 >
   <section class="hero">
     <span class="eyebrow">404</span>
-    <h1>Pàgina no trobada</h1>
-    <p class="lead">Aquesta adreça no existeix o s'ha mogut.</p>
+    <h1>{t(layoutCopy.notFound.heading, 'en')}</h1>
+    <p class="lead">{t(layoutCopy.notFound.lead, 'en')}</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/">Tornar a l'inici</a>
-      <a class="btn" href="/fonts/">Anar a Fonts i crèdits</a>
+      <a class="btn btn-primary" href="/">{t(layoutCopy.notFound.backHome, 'en')}</a>
+      <a class="btn" href="/ca/">{t(layoutCopy.notFound.catalanVersion, 'en')}</a>
+      <a class="btn" href="/fonts/">{t(layoutCopy.notFound.sourcesBtn, 'en')}</a>
     </div>
   </section>
 </BaseLayout>
